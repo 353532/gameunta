@@ -1,0 +1,3227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>ภารกิจผู้ดูแลฟาร์มตัวน้อย: نصاب الإبل (พิกัดซะกาตอูฐ)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+Arabic:wght@500;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ede4f7;
+      --on-secondary-container: #3b205c;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff4fc;
+      --on-tertiary-container: #0c4a6e;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      --font-headline: 'Noto Sans Thai', 'Noto Sans Arabic', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans Thai', 'Noto Sans Arabic', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans Thai', 'Noto Sans Arabic', 'DM Sans', sans-serif;
+
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.22);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 2. Shared semantic, typography, spacing & motion tokens */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-container: #dcfce7;
+      --on-positive-container: #14532d;
+      --warning: #d96a00;
+      --warning-container: #ffedd5;
+      --on-warning-container: #7c2d12;
+      --focus: var(--primary);
+
+      --hud-glass: rgb(255 255 255 / 0.92);
+      --hud-dark-pill: rgb(46 26 40 / 0.86);
+      --hud-dark-text: #ffffff;
+      --overlay-backdrop: rgb(46 26 40 / 0.52);
+      --sky-backdrop: linear-gradient(180deg, #87d6f5 0%, #c8ecfa 55%, #f9e2b3 100%);
+
+      --display-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+      --headline-size: clamp(1.125rem, 1rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Full-viewport App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      min-height: 600px;
+      width: 100%;
+      overflow: hidden;
+      background: var(--background);
+    }
+
+    /* Top Header Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      z-index: 20;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-pink);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+
+    .brand-title em {
+      font-style: normal;
+      color: var(--primary);
+      font-family: 'Noto Sans Arabic', 'Noto Sans Thai', sans-serif;
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Pill Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-positive);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-icon-only {
+      width: 44px;
+      padding: 0;
+    }
+
+    .arabic-term {
+      font-family: 'Noto Sans Arabic', sans-serif;
+      font-weight: 700;
+      direction: rtl;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Main 3D Viewport */
+    .game-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 480px;
+      overflow: hidden;
+      background: var(--sky-backdrop);
+      touch-action: none;
+      user-select: none;
+    }
+
+    #three-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    /* Projected 3D Labels Layer */
+    .world-labels {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    .world-tag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -100%);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      background: var(--hud-glass);
+      color: var(--on-surface);
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-grape);
+      white-space: nowrap;
+      will-change: transform, opacity;
+      transition: opacity var(--dur-micro) var(--ease-out);
+      border: 2px solid var(--surface-container-low);
+    }
+
+    .world-tag.zone-camel { border-color: var(--warning); color: var(--on-warning-container); background: var(--warning-container); }
+    .world-tag.zone-sheep { border-color: var(--positive); color: var(--on-positive-container); background: var(--positive-container); }
+    .world-tag.zone-zakat { border-color: var(--primary); color: var(--on-primary); background: var(--primary); }
+
+    .camel-badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-pink);
+      will-change: transform;
+      border: 2px solid var(--surface-container-low);
+    }
+
+    .camel-badge.uncounted {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: var(--warning);
+    }
+
+    .camel-badge.counted {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--surface-container-low);
+    }
+
+    /* Real-time HUD Overlay */
+    .hud-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--space-md);
+      gap: var(--space-sm);
+    }
+
+    .hud-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .hud-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, auto));
+      gap: var(--space-sm);
+      pointer-events: auto;
+    }
+
+    .hud-card {
+      background: var(--hud-glass);
+      backdrop-filter: blur(8px);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .hud-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .hud-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .hud-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hud-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .hud-value.highlight-pink { color: var(--primary); }
+    .hud-value.highlight-positive { color: var(--positive); }
+
+    .hud-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.complete { background: var(--positive); }
+
+    /* Level Pills Card on Top-Right */
+    .hud-level-panel {
+      background: var(--hud-glass);
+      backdrop-filter: blur(8px);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-grape);
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 280px;
+    }
+
+    .level-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .level-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .level-chip:hover:not(:disabled) { transform: var(--pop-scale); }
+    .level-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .level-chip.done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .level-chip:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Bottom HUD & Controls */
+    .hud-bottom-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+    }
+
+    .mission-prompt-card {
+      pointer-events: auto;
+      margin: 0 auto;
+      max-width: 580px;
+      background: var(--hud-glass);
+      backdrop-filter: blur(8px);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .mission-prompt-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .mission-prompt-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .mission-prompt-hint {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .context-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Toast Feedback Banner */
+    .feedback-toast {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translate(-50%, -12px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--hud-dark-pill);
+      color: var(--hud-dark-text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce), opacity var(--dur-short) var(--ease-out);
+      text-align: center;
+      max-width: min(92vw, 520px);
+    }
+
+    .feedback-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .feedback-toast.toast-success { background: var(--positive); color: var(--on-positive); }
+    .feedback-toast.toast-warning { background: var(--warning); color: var(--on-primary); }
+    .feedback-toast.toast-error { background: var(--error); color: var(--on-error); }
+
+    /* Mobile / On-Screen Touch Controls */
+    .touch-controls {
+      position: absolute;
+      inset: auto 0 0 0;
+      display: none;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: var(--space-md);
+      pointer-events: none;
+      z-index: 15;
+    }
+    .touch-controls.visible {
+      display: flex;
+    }
+
+    .joystick-zone {
+      pointer-events: auto;
+      width: 124px;
+      height: 124px;
+      border-radius: var(--rounded-full);
+      background: var(--hud-glass);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-sky);
+      position: relative;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .joystick-knob {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      box-shadow: var(--shadow-pink);
+      transform: translate(0px, 0px);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-primary);
+    }
+
+    .touch-buttons-pad {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .touch-btn {
+      min-width: 56px;
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-micro) var(--ease-bounce);
+    }
+    .touch-btn:active { transform: scale(0.92); }
+    .touch-btn-main {
+      grid-column: span 2;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .touch-btn-add {
+      background: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .touch-btn-sub {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .touch-btn-sprint {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      grid-column: span 2;
+      min-height: 44px;
+    }
+    .touch-btn-sprint.active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Desktop Keyboard Hint Pill */
+    .controls-hint-pill {
+      pointer-events: auto;
+      background: var(--hud-glass);
+      border-radius: var(--rounded-full);
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      box-shadow: var(--shadow-sky);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .kbd-key {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.72rem;
+    }
+
+    /* Modals (Start Briefing, Quiz & Verification, Knowledge Field Guide) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-backdrop);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .modal-title em { font-style: normal; color: var(--primary); }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 800;
+      width: fit-content;
+    }
+
+    .tag-pill.tag-grape {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .tag-pill.tag-sky {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .info-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Nisab Reference Table */
+    .nisab-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .nisab-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .nisab-table td {
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .nisab-table tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+
+    /* Quiz Choices */
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .quiz-option-btn.correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+    .quiz-option-btn.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .quiz-explanation {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+      display: none;
+    }
+    .quiz-explanation.visible { display: block; }
+
+    .summary-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .summary-metric {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+    }
+    .summary-metric-val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .hud-stats-grid {
+        grid-template-columns: repeat(3, minmax(100px, 1fr));
+      }
+      .hud-level-panel {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-bar {
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .brand-subtitle { display: none; }
+      .hud-layer {
+        padding: var(--space-sm);
+      }
+      .hud-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+      .hud-card {
+        padding: 6px 10px;
+      }
+      .hud-value { font-size: 0.92rem; }
+      .hud-level-panel {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .controls-hint-pill { display: none; }
+      .mission-prompt-card {
+        margin-bottom: 130px;
+        padding: var(--space-sm) var(--space-md);
+      }
+      .modal-card {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Static Header Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">
+          <i data-lucide="compass"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">ภารกิจผู้ดูแลฟาร์ม: <em lang="ar">نصاب الإبل</em></h1>
+          <p class="brand-subtitle">เรียนรู้พิกัดซะกาตอูฐ ความเมตตา <span class="arabic-term" lang="ar">للرفق بالفريقين</span> และแกะ <span class="arabic-term" lang="ar">جذعة ضأن</span></p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn btn-soft" onclick="openGuideModal()">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <span>คู่มือนิศอบ</span>
+        </button>
+        <button type="button" class="btn btn-soft" id="btn-toggle-touch" onclick="toggleTouchControls()" aria-pressed="false">
+          <i data-lucide="gamepad-2" aria-hidden="true"></i>
+          <span>จอยสัมผัส</span>
+        </button>
+        <button type="button" class="btn btn-soft btn-icon-only" id="btn-sound" onclick="toggleSound()" aria-label="เปิดหรือปิดเสียงประกอบ" title="เปิด/ปิดเสียง">
+          <i data-lucide="volume-2" id="icon-sound" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn-soft" id="btn-reset-progress" onclick="handleResetProgress(this)" title="รีเซ็ตความคืบหน้า">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>เริ่มใหม่</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Full-Viewport 3D Game Stage -->
+    <main class="game-viewport" id="game-viewport">
+      <canvas id="three-canvas" aria-label="ฉากโอเอซิสและฟาร์มอูฐ 3 มิติ"></canvas>
+
+      <!-- Projected 3D Labels & Camel Badges -->
+      <div class="world-labels" id="world-labels" aria-hidden="true"></div>
+
+      <!-- Toast Feedback -->
+      <div class="feedback-toast" id="feedback-toast" role="status" aria-live="polite"></div>
+
+      <!-- Real-Time Game HUD -->
+      <div class="hud-layer">
+        <div class="hud-top-row">
+          <div class="hud-stats-grid" aria-label="ข้อมูลภารกิจแบบเรียลไทม์">
+            <div class="hud-card">
+              <span class="hud-label"><i data-lucide="scan-search" size="14" aria-hidden="true"></i> อูฐในด่านนี้</span>
+              <span class="hud-value" id="hud-camels">0 / 3 ตัว</span>
+              <div class="progress-track"><div class="progress-fill" id="hud-camel-bar"></div></div>
+            </div>
+
+            <div class="hud-card">
+              <span class="hud-label"><i data-lucide="scale" size="14" aria-hidden="true"></i> เกณฑ์นิศอบปัจจุบัน</span>
+              <span class="hud-value highlight-pink" id="hud-nisab">กำลังสำรวจ…</span>
+              <span class="hud-sub" id="hud-nisab-sub">นับอูฐในคอกให้ครบ</span>
+            </div>
+
+            <div class="hud-card">
+              <span class="hud-label"><i data-lucide="heart-handshake" size="14" aria-hidden="true"></i> แกะที่พา / เป้าหมาย</span>
+              <span class="hud-value" id="hud-sheep">0 / 0 ตัว</span>
+              <span class="hud-sub"><span class="arabic-term" lang="ar">جذعة ضأن</span> (อายุ 1 ปี)</span>
+            </div>
+
+            <div class="hud-card">
+              <span class="hud-label"><i data-lucide="clock" size="14" aria-hidden="true"></i> เวลา</span>
+              <span class="hud-value" id="hud-time">00:00</span>
+              <span class="hud-sub" id="hud-level-name">ด่าน 1: < 5 ตัว</span>
+            </div>
+
+            <div class="hud-card">
+              <span class="hud-label"><i data-lucide="trophy" size="14" aria-hidden="true"></i> คะแนนสะสม</span>
+              <span class="hud-value highlight-positive" id="hud-score">0</span>
+              <span class="hud-sub" id="hud-stars">ด่านผ่านแล้ว 0/5</span>
+            </div>
+          </div>
+
+          <div class="hud-level-panel" aria-label="เลือกด่านภารกิจ">
+            <span class="hud-label">เลือกภารกิจ (ด่าน 1–5)</span>
+            <div class="level-pills" id="level-pills"></div>
+          </div>
+        </div>
+
+        <div class="hud-bottom-row">
+          <div class="controls-hint-pill">
+            <span>เดิน: <span class="kbd-key">W</span><span class="kbd-key">A</span><span class="kbd-key">S</span><span class="kbd-key">D</span> หรือลูกศร</span>
+            <span>วิ่ง: <span class="kbd-key">Shift</span></span>
+            <span>โต้ตอบ: <span class="kbd-key">Space</span></span>
+            <span>หมุนกล้อง: ลากเมาส์</span>
+          </div>
+
+          <div class="mission-prompt-card" id="mission-prompt-card">
+            <div class="mission-prompt-text">
+              <span class="mission-prompt-title" id="prompt-title">ภารกิจ: เดินไปที่คอกอูฐเพื่อนับจำนวนอูฐ</span>
+              <span class="mission-prompt-hint" id="prompt-hint">เข้าใกล้ตัวอูฐแต่ละตัวเพื่อทำการนับจำนวนให้ครบ</span>
+            </div>
+            <div class="context-actions" id="context-actions">
+              <button type="button" class="btn btn-positive" id="btn-add-sheep" onclick="addSheep()" style="display:none;">
+                + พาแกะ (<span class="arabic-term" lang="ar">شاة</span>)
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-remove-sheep" onclick="removeSheep()" style="display:none;">
+                - ปล่อยแกะ
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-submit-zakat" onclick="attemptZakatDelivery()" style="display:none;">
+                ส่งมอบซะกาต
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <div class="touch-controls" id="touch-controls">
+        <div class="joystick-zone" id="joystick-zone" aria-label="จอยสติ๊กควบคุมทิศทาง">
+          <div class="joystick-knob" id="joystick-knob">
+            <i data-lucide="move" size="20" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="touch-buttons-pad">
+          <button type="button" class="touch-btn touch-btn-sprint" id="touch-sprint" onclick="toggleMobileSprint()">
+            <span>วิ่งเร็ว (Sprint)</span>
+          </button>
+          <button type="button" class="touch-btn touch-btn-add" onclick="addSheep()">
+            <span>+1 แกะ</span>
+          </button>
+          <button type="button" class="touch-btn touch-btn-sub" onclick="removeSheep()">
+            <span>-1 แกะ</span>
+          </button>
+          <button type="button" class="touch-btn touch-btn-main" onclick="handleContextAction()">
+            <span>โต้ตอบ / ส่งซะกาต</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Welcome & Level Intro Modal -->
+  <div class="modal-backdrop open" id="intro-modal" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="tag-pill">ภารกิจการเรียนรู้ 3 มิติ</span>
+          <h2 class="modal-title" id="intro-title">ผู้ดูแลฟาร์มตัวน้อย: <em>نصاب الإبل</em></h2>
+        </div>
+      </div>
+      <p style="margin:0;">
+        ยินดีต้อนรับสู่หมู่บ้านโอเอซิส! คุณได้รับหน้าที่เป็นผู้ดูแลฟาร์มคอยสำรวจนับจำนวนอูฐในคอก
+        คำนวณตามหลักพิกัดซะกาตอูฐ (<span class="arabic-term" lang="ar">نصاب الإبل</span>)
+        และนำแกะ (<span class="arabic-term" lang="ar">شاة</span>) ลักษณะ <strong class="arabic-term" lang="ar">جذعة ضأن</strong> (อายุ 1 ปี)
+        ไปส่งมอบยังเต็นท์จุดรับซะกาตให้ถูกต้อง
+      </p>
+      <div class="info-well">
+        <strong>หัวใจสำคัญของบทเรียน:</strong>
+        <span>• พิกัดขั้นต่ำของซะกาตอูฐเริ่มที่ <strong>5 ตัว</strong> (หากน้อยกว่า 5 ตัว ไม่ต้องจ่ายซะกาตตามหะดีษ)</span>
+        <span>• เกณฑ์การจ่าย: 5 ตัว = 1 แกะ (<span class="arabic-term" lang="ar">شاة</span>) · 10 ตัว = 2 แกะ (<span class="arabic-term" lang="ar">شاتان</span>) · 15 ตัว = 3 แกะ (<span class="arabic-term" lang="ar">ثلاث شياه</span>) · 20 ตัว = 4 แกะ (<span class="arabic-term" lang="ar">أربع شياه</span>)</span>
+        <span>• เหตุผลแห่งความเมตตา (<span class="arabic-term" lang="ar">للرفق بالفريقين</span>): อ่อนโยนต่อเจ้าของอูฐที่ไม่ต้องเสียอูฐทั้งตัวเมื่อมีจำนวนน้อย และเอื้อเฟื้อต่อผู้ยากไร้ที่ได้รับประโยชน์ตั้งแต่ครบ 5 ตัว</span>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:var(--space-sm); flex-wrap:wrap;">
+        <button type="button" class="btn btn-soft" onclick="openGuideModal()">อ่านคู่มือพิกัดก่อน</button>
+        <button type="button" class="btn btn-primary" onclick="startFromIntro()">เริ่มภารกิจด่านที่ <span id="intro-start-lvl">1</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Knowledge Guide Modal -->
+  <div class="modal-backdrop" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="tag-pill tag-sky">คู่มือความรู้ซะกาตอูฐ</span>
+          <h2 class="modal-title" id="guide-title">หลักเกณฑ์ <em>نصاب الإبل</em></h2>
+        </div>
+        <button type="button" class="btn btn-soft btn-icon-only" onclick="closeGuideModal()" aria-label="ปิดคู่มือ">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <table class="nisab-table">
+        <thead>
+          <tr>
+            <th>จำนวนอูฐ</th>
+            <th>ซะกาตที่ต้องจ่าย</th>
+            <th>คำศัพท์อาหรับ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>น้อยกว่า 5 ตัว (1–4)</td>
+            <td>ไม่ต้องจ่ายซะกาต (0 ตัว)</td>
+            <td>ตามหะดีษ: ไม่ถึงพิกัดขั้นต่ำ</td>
+          </tr>
+          <tr>
+            <td>5 – 9 ตัว</td>
+            <td>แกะ 1 ตัว</td>
+            <td><span class="arabic-term" lang="ar">شاة</span></td>
+          </tr>
+          <tr>
+            <td>10 – 14 ตัว</td>
+            <td>แกะ 2 ตัว</td>
+            <td><span class="arabic-term" lang="ar">شاتان</span></td>
+          </tr>
+          <tr>
+            <td>15 – 19 ตัว</td>
+            <td>แกะ 3 ตัว</td>
+            <td><span class="arabic-term" lang="ar">ثلاث شياه</span></td>
+          </tr>
+          <tr>
+            <td>20 – 24 ตัว</td>
+            <td>แกะ 4 ตัว</td>
+            <td><span class="arabic-term" lang="ar">أربع شياه</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-well">
+        <strong>เหตุใดจึงจ่ายเป็นแกะ? (<span class="arabic-term" lang="ar">للرفق بالفريقين</span>)</strong>
+        <span>เพราะเป็นการแสดงความเมตตาปรานีต่อทั้งสองฝ่าย: เจ้าของสัตว์ไม่เดือดร้อนเกินไปเพราะอูฐมีมูลค่าสูงจึงจ่ายเป็นแกะแทนได้ ส่วนผู้ยากไร้ก็ได้รับความช่วยเหลือรวดเร็วขึ้นตั้งแต่เจ้าของมีอูฐครบ 5 ตัว</span>
+      </div>
+
+      <div class="info-well">
+        <strong>ลักษณะของแกะที่ต้องจ่าย (<span class="arabic-term" lang="ar">جذعة ضأن</span>)</strong>
+        <span>ต้องเป็นแกะพันธุ์ดีที่มีอายุครบ <strong>1 ปี</strong> (<span class="arabic-term" lang="ar">جذعة ضأن</span>) ร่างกายสมบูรณ์ แข็งแรง ไม่พิการหรือป่วย</span>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" onclick="closeGuideModal()">กลับเข้าสู่เกม</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delivery Success & Quiz Review Modal -->
+  <div class="modal-backdrop" id="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="tag-pill tag-grape" id="quiz-stage-badge">ส่งมอบซะกาตสำเร็จ!</span>
+          <h2 class="modal-title" id="quiz-modal-title">ภารกิจด่าน <em>สำเร็จ</em></h2>
+        </div>
+      </div>
+
+      <div class="summary-metrics-row">
+        <div class="summary-metric">
+          <div class="hud-label" style="justify-content:center;">อูฐที่นับได้</div>
+          <div class="summary-metric-val" id="res-camels">0 ตัว</div>
+        </div>
+        <div class="summary-metric">
+          <div class="hud-label" style="justify-content:center;">ซะกาตที่ส่งมอบ</div>
+          <div class="summary-metric-val" id="res-sheep">0 แกะ</div>
+        </div>
+        <div class="summary-metric">
+          <div class="hud-label" style="justify-content:center;">คะแนนด่านนี้</div>
+          <div class="summary-metric-val" id="res-points">+0</div>
+        </div>
+      </div>
+
+      <div class="info-well" id="res-rule-box"></div>
+
+      <div>
+        <span class="tag-pill" style="margin-bottom:var(--space-xs);">คำถามทบทวนความรู้ (+100 คะแนน)</span>
+        <p style="font-weight:800; margin:0 0 var(--space-sm) 0;" id="quiz-question-text"></p>
+        <div class="quiz-options" id="quiz-options"></div>
+      </div>
+
+      <div class="quiz-explanation" id="quiz-explanation"></div>
+
+      <div style="display:flex; justify-content:flex-end; gap:var(--space-sm);">
+        <button type="button" class="btn btn-primary" id="btn-next-level" onclick="proceedAfterQuiz()" disabled>
+          ไปยังด่านถัดไป
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final Victory Modal -->
+  <div class="modal-backdrop" id="victory-modal" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+    <div class="modal-card">
+      <span class="tag-pill">เกียรติบัตรผู้ดูแลฟาร์มยอดเยี่ยม</span>
+      <h2 class="modal-title" id="victory-title">ผ่านครบทั้ง 5 ด่าน <em>ยอดเยี่ยมมาก!</em></h2>
+      <p style="margin:0;">
+        คุณได้ฝึกปฏิบัติการนับจำนวนอูฐและนำแกะ (<span class="arabic-term" lang="ar">جذعة ضأن</span> อายุ 1 ปี)
+        ไปส่งมอบตามเกณฑ์ <span class="arabic-term" lang="ar">نصاب الإبل</span> ครบทุกระดับ
+        และเข้าใจคุณธรรมความเมตตาต่อทั้งสองฝ่าย (<span class="arabic-term" lang="ar">للرفق بالفريقين</span>) เป็นอย่างดีแล้ว
+      </p>
+      <div class="summary-metrics-row">
+        <div class="summary-metric">
+          <div class="hud-label" style="justify-content:center;">คะแนนรวมทั้งหมด</div>
+          <div class="summary-metric-val" id="vic-score">0</div>
+        </div>
+        <div class="summary-metric">
+          <div class="hud-label" style="justify-content:center;">ตอบคำถามถูก</div>
+          <div class="summary-metric-val" id="vic-quiz">0 / 5</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:var(--space-sm); flex-wrap:wrap;">
+        <button type="button" class="btn btn-soft" onclick="closeVictoryAndReplay(1)">เล่นซ้ำตั้งแต่ด่าน 1</button>
+        <button type="button" class="btn btn-primary" onclick="closeVictoryModal()">สำรวจฟาร์มต่อ</button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM & LEVEL DATA (Strict alignment to Nisab al-Ibil content)
+    // =========================================================================
+    const LEVELS = [
+      {
+        id: 1,
+        name: `ด่าน 1: อูฐน้อยกว่า 5 ตัว`,
+        shortLabel: `< 5 ตัว`,
+        camelCount: 3,
+        expectedSheep: 0,
+        arabicAmount: `لا زكاة (ไม่ต้องจ่าย)`,
+        nisabRangeLabel: `น้อยกว่า 5 ตัว`,
+        ruleExplanation: `อูฐจำนวน 3 ตัว ยังไม่ถึงพิกัดขั้นต่ำ (نصاب) ซึ่งเริ่มที่ 5 ตัว ตามหะดีษระบุว่าอูฐที่น้อยกว่า 5 ตัวไม่ต้องจ่ายซะกาต (0 แกะ)`,
+        quiz: {
+          question: `ตามหลักศาสนา (หะดีษ) หากเจ้าของฟาร์มมีอูฐน้อยกว่า 5 ตัว (เช่น 3 หรือ 4 ตัว) ต้องจ่ายซะกาตหรือไม่?`,
+          options: [
+            `ไม่ต้องจ่ายซะกาต เพราะยังไม่ถึงพิกัดขั้นต่ำ (نصاب) ที่ 5 ตัว`,
+            `ต้องจ่ายแกะ 1 ตัว (شاة) ตั้งแต่มีอูฐตัวแรก`,
+            `ต้องจ่ายลูกอูฐ 1 ตัวเมื่อครบ 3 ตัว`
+          ],
+          correctIndex: 0,
+          explanation: `ถูกต้อง! พิกัดขั้นต่ำ (نصاب الإبل) เริ่มต้นที่อูฐ 5 ตัว หากมีน้อยกว่า 5 ตัวไม่ต้องจ่ายซะกาตตามหะดีษ`
+        }
+      },
+      {
+        id: 2,
+        name: `ด่าน 2: อูฐ 5 ตัว`,
+        shortLabel: `5 ตัว`,
+        camelCount: 5,
+        expectedSheep: 1,
+        arabicAmount: `شاة (1 แกะ)`,
+        nisabRangeLabel: `5–9 ตัว`,
+        ruleExplanation: `เมื่อมีอูฐ 5–9 ตัว ถึงพิกัดเริ่มต้นแล้ว ให้จ่ายซะกาตเป็นแกะ 1 ตัว (شاة) เพื่อความเมตตาต่อทั้งเจ้าของและผู้ยากไร้ (للرفق بالفريقين)`,
+        quiz: {
+          question: `เหตุใดเมื่อมีอูฐครบ 5–9 ตัว ศาสนาจึงกำหนดให้จ่ายซะกาตเป็น "แกะ (شاة)" แทนการจ่ายอูฐ?`,
+          options: [
+            `เพราะแกะวิ่งเร็วกว่าอูฐในการขนส่ง`,
+            `เพื่อความเมตตาต่อทั้งสองฝ่าย (للرفق بالفريقين) เจ้าของไม่เสียอูฐที่มีค่าสูง และผู้ยากไร้ได้รับประโยชน์เร็วขึ้น`,
+            `เพราะอูฐไม่สามารถนำไปบริจาคให้ผู้ยากไร้ได้`
+          ],
+          correctIndex: 1,
+          explanation: `เยี่ยมมาก! นี่คือหลักความเมตตา للرفق بالفريقين เจ้าของอูฐไม่ต้องเสียอูฐทั้งตัวเมื่อมีจำนวนน้อย และผู้ยากไร้ก็ได้รับความช่วยเหลือตั้งแต่เจ้าของมีอูฐครบ 5 ตัว`
+        }
+      },
+      {
+        id: 3,
+        name: `ด่าน 3: อูฐ 10 ตัว`,
+        shortLabel: `10 ตัว`,
+        camelCount: 10,
+        expectedSheep: 2,
+        arabicAmount: `شاتان (2 แกะ)`,
+        nisabRangeLabel: `10–14 ตัว`,
+        ruleExplanation: `อูฐ 10–14 ตัว ต้องจ่ายซะกาตเป็นแกะ 2 ตัว (شاتان) โดยแกะต้องเป็น جذعة ضأن คือแกะอายุครบ 1 ปี สุขภาพสมบูรณ์`,
+        quiz: {
+          question: `แกะ (شاة) ที่นำมาจ่ายเป็นซะกาตอูฐควรมีลักษณะและอายุตามข้อใด?`,
+          options: [
+            `ลูกแกะแรกเกิดอายุไม่เกิน 3 เดือน`,
+            `جذعة ضأن คือแกะที่มีอายุครบ 1 ปี สุขภาพแข็งแรงสมบูรณ์`,
+            `แกะอายุเท่าใดก็ได้แม้จะพิการหรือผอมโซ`
+          ],
+          correctIndex: 1,
+          explanation: `ถูกต้อง! แกะที่จ่ายซะกาตตามเกณฑ์คือ جذعة ضأن อายุ 1 ปี สุขภาพดี ไม่บกพร่อง`
+        }
+      },
+      {
+        id: 4,
+        name: `ด่าน 4: อูฐ 15 ตัว`,
+        shortLabel: `15 ตัว`,
+        camelCount: 15,
+        expectedSheep: 3,
+        arabicAmount: `ثلاث شياه (3 แกะ)`,
+        nisabRangeLabel: `15–19 ตัว`,
+        ruleExplanation: `อูฐ 15–19 ตัว ต้องจ่ายซะกาตเป็นแกะ 3 ตัว (ثلاث شياه) สังเกตได้ว่าทุกๆ การเพิ่มขึ้นครบ 5 ตัว จะเพิ่มแกะ 1 ตัว`,
+        quiz: {
+          question: `หากฟาร์มแห่งหนึ่งมีอูฐ 17 ตัว (อยู่ในช่วง 15–19 ตัว) เจ้าของฟาร์มต้องจ่ายซะกาตเท่าใด?`,
+          options: [
+            `แกะ 2 ตัว (شاتان)`,
+            `แกะ 3 ตัว (ثلاث شياه)`,
+            `แกะ 4 ตัว (أربع شياه)`
+          ],
+          correctIndex: 1,
+          explanation: `แม่นยำมาก! อูฐ 15–19 ตัว อยู่ในเกณฑ์จ่ายแกะ 3 ตัว (ثلاث شياه) จนกว่าจะครบ 20 ตัวจึงจะเพิ่มเป็น 4 ตัว`
+        }
+      },
+      {
+        id: 5,
+        name: `ด่าน 5: อูฐ 20 ตัว`,
+        shortLabel: `20 ตัว`,
+        camelCount: 20,
+        expectedSheep: 4,
+        arabicAmount: `أربع شياه (4 แกะ)`,
+        nisabRangeLabel: `20–24 ตัว`,
+        ruleExplanation: `อูฐ 20–24 ตัว ต้องจ่ายซะกาตเป็นแกะ 4 ตัว (أربع شياه) ลักษณะ جذعة ضأن อายุ 1 ปี`,
+        quiz: {
+          question: `ข้อใดสรุปเกณฑ์ซะกาตอูฐ (نصاب الإبل) ตั้งแต่ 5 ถึง 20 ตัวได้ถูกต้องทั้งหมด?`,
+          options: [
+            `5 ตัว = شاة (1) · 10 ตัว = شاتان (2) · 15 ตัว = ثلاث شياه (3) · 20 ตัว = أربع شياه (4)`,
+            `5 ตัว = 2 แกะ · 10 ตัว = 4 แกะ · 15 ตัว = 6 แกะ · 20 ตัว = 8 แกะ`,
+            `1 ตัว = 1 แกะ · 5 ตัว = 5 แกะ · 10 ตัว = 10 แกะ`
+          ],
+          correctIndex: 0,
+          explanation: `สมบูรณ์แบบ! คุณจำตารางพิกัดซะกาตอูฐและคำศัพท์อาหรับได้ครบถ้วนแล้ว`
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 2. PERSISTENT APP STATE
+    // =========================================================================
+    let appState = {
+      highestUnlocked: 1,
+      completedLevels: [],
+      quizCorrectIds: [],
+      totalScore: 0,
+      soundEnabled: true
+    };
+
+    let currentLevelIdx = 0;
+    let countedCamelIds = new Set();
+    let carriedSheepCount = 0;
+    let levelElapsedSec = 0;
+    let levelActive = false;
+    let levelCompletedThisRun = false;
+    let touchVisible = false;
+    let mobileSprint = false;
+
+    // =========================================================================
+    // 3. PROCEDURAL WEB AUDIO ENGINE (No external audio files)
+    // =========================================================================
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!appState.soundEnabled) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, volume, delay) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const start = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(volume || 0.14, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function playSfx(kind) {
+      if (!appState.soundEnabled) return;
+      if (kind === 'count') {
+        playTone(523.25, 0.14, 'triangle', 0.15, 0);
+        playTone(659.25, 0.18, 'triangle', 0.15, 0.07);
+      } else if (kind === 'sheepAdd') {
+        playTone(392, 0.12, 'sine', 0.12, 0);
+        playTone(587.33, 0.16, 'triangle', 0.14, 0.06);
+      } else if (kind === 'sheepRemove') {
+        playTone(440, 0.1, 'sine', 0.1, 0);
+        playTone(330, 0.14, 'sine', 0.1, 0.06);
+      } else if (kind === 'success') {
+        playTone(523.25, 0.16, 'triangle', 0.16, 0);
+        playTone(659.25, 0.16, 'triangle', 0.16, 0.1);
+        playTone(783.99, 0.18, 'triangle', 0.16, 0.2);
+        playTone(1046.5, 0.36, 'triangle', 0.18, 0.3);
+      } else if (kind === 'hint') {
+        playTone(280, 0.14, 'sawtooth', 0.07, 0);
+        playTone(220, 0.2, 'sawtooth', 0.07, 0.1);
+      } else if (kind === 'quizRight') {
+        playTone(587.33, 0.15, 'triangle', 0.15, 0);
+        playTone(880, 0.28, 'triangle', 0.17, 0.09);
+      } else if (kind === 'quizWrong') {
+        playTone(240, 0.22, 'sine', 0.14, 0);
+      }
+    }
+
+    // =========================================================================
+    // 4. THREE.JS 3D PIXAR-STYLE OASIS & CAMEL FARM SCENE
+    // =========================================================================
+    let scene, camera, renderer, animFrameId;
+    let playerGroup, playerParts = {};
+    let camels = [];
+    let pastureSheep = [];
+    let followerSheep = [];
+    let palmTrees = [];
+    let clouds = [];
+    let waterMesh = null;
+    let beaconMesh = null;
+    let guideArrowMesh = null;
+    let confettiParticles = [];
+    let zamilCollector = null;
+
+    // World coordinates for zones
+    const ZONES = {
+      pond: { x: 0, z: -3, r: 4.3 },
+      camelPen: { x: -14.5, z: -1.5, w: 13, d: 14 },
+      sheepPasture: { x: 14.5, z: 9, w: 11, d: 10 },
+      addPad: { x: 9.2, z: 7.2, r: 1.7 },
+      removePad: { x: 9.2, z: 11.0, r: 1.7 },
+      zakatTent: { x: 14.5, z: -11.5, r: 3.1 },
+      spawn: { x: 0, z: 7.5 }
+    };
+
+    // Obstacles for gentle collision
+    const COLLIDERS = [
+      { x: 0, z: -3, r: 4.5 },     // Oasis pond
+      { x: -17, z: -16, r: 3.8 },  // Adobe house 1
+      { x: -4, z: -18, r: 3.5 },   // Adobe house 2
+      { x: 16.5, z: -14, r: 3.0 }, // Zakat tent core
+      { x: -13, z: 12, r: 2.8 }    // Market stall
+    ];
+
+    // Camera & Input state
+    const keys = {};
+    let camYaw = 0;
+    let camZoom = 1.0;
+    let isDraggingCam = false;
+    let lastPointerX = 0;
+    function clampNum(v, min, max) {
+      return Math.max(min, Math.min(max, v));
+    }
+    function lerpNum(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    let joyVec = { x: 0, y: 0 };
+    let playerPos = { x: ZONES.spawn.x, y: 0, z: ZONES.spawn.z };
+    let playerYaw = Math.PI;
+    let walkPhase = 0;
+    let playerTrail = [];
+
+    // Shared Pixar-friendly material helpers
+    function matStandard(hex, roughness, metalness) {
+      return new THREE.MeshStandardMaterial({
+        color: hex,
+        roughness: roughness !== undefined ? roughness : 0.72,
+        metalness: metalness !== undefined ? metalness : 0.04
+      });
+    }
+
+    function initThreeScene() {
+      const canvas = document.getElementById('three-canvas');
+      const container = document.getElementById('game-viewport');
+      if (!canvas || !container || typeof THREE === 'undefined') return;
+
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+      } catch (e) {
+        renderer = null;
+        return;
+      }
+      if (!renderer || typeof renderer.setSize !== 'function') {
+        renderer = null;
+        return;
+      }
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x9be0fa);
+      scene.fog = new THREE.FogExp2(0xd8f1fc, 0.011);
+
+      const width = container.clientWidth || 960;
+      const height = container.clientHeight || 600;
+
+      camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 180);
+      camera.position.set(0, 15, 22);
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(width, height, false);
+      if (renderer.shadowMap) {
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      }
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+
+      // Warm Pixar Golden-Hour Lighting
+      const hemi = new THREE.HemisphereLight(0xfff8e7, 0xd8a878, 0.85);
+      scene.add(hemi);
+
+      const sun = new THREE.DirectionalLight(0xfff1d0, 1.35);
+      sun.position.set(22, 34, 18);
+      sun.castShadow = true;
+      sun.shadow.mapSize.width = 2048;
+      sun.shadow.mapSize.height = 2048;
+      sun.shadow.camera.near = 5;
+      sun.shadow.camera.far = 90;
+      const d = 32;
+      sun.shadow.camera.left = -d;
+      sun.shadow.camera.right = d;
+      sun.shadow.camera.top = d;
+      sun.shadow.camera.bottom = -d;
+      sun.shadow.bias = -0.0005;
+      scene.add(sun);
+
+      buildEnvironment();
+      buildPlayerCharacter();
+      buildPastureSheep();
+      buildGuideArrow();
+      bindCanvasCameraControls(canvas);
+
+      window.addEventListener('resize', onResize);
+      onResize();
+    }
+
+    function buildEnvironment() {
+      // Main desert sand floor
+      const groundGeo = new THREE.CircleGeometry(72, 48);
+      groundGeo.rotateX(-Math.PI / 2);
+      const ground = new THREE.Mesh(groundGeo, matStandard(0xf6cf92, 0.92));
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      // Oasis lush green grass patch around pond & sheep pasture
+      const oasisGrassGeo = new THREE.CylinderGeometry(11.5, 12.2, 0.12, 32);
+      const oasisGrass = new THREE.Mesh(oasisGrassGeo, matStandard(0x74c66b, 0.88));
+      oasisGrass.position.set(0, 0.04, -3);
+      oasisGrass.receiveShadow = true;
+      scene.add(oasisGrass);
+
+      const pastureGrassGeo = new THREE.BoxGeometry(ZONES.sheepPasture.w + 1.5, 0.14, ZONES.sheepPasture.d + 1.5);
+      const pastureGrass = new THREE.Mesh(pastureGrassGeo, matStandard(0x6ac460, 0.88));
+      pastureGrass.position.set(ZONES.sheepPasture.x, 0.05, ZONES.sheepPasture.z);
+      pastureGrass.receiveShadow = true;
+      scene.add(pastureGrass);
+
+      // Sparkling Oasis Pond
+      const pondGeo = new THREE.CylinderGeometry(4.0, 3.6, 0.18, 28);
+      waterMesh = new THREE.Mesh(pondGeo, new THREE.MeshStandardMaterial({
+        color: 0x22c7e8,
+        roughness: 0.18,
+        metalness: 0.15
+      }));
+      waterMesh.position.set(ZONES.pond.x, 0.08, ZONES.pond.z);
+      waterMesh.receiveShadow = true;
+      scene.add(waterMesh);
+
+      // Pond rim pebbles
+      const rockMat = matStandard(0xb9aba0, 0.85);
+      for (let i = 0; i < 18; i++) {
+        const ang = (i / 18) * Math.PI * 2;
+        const r = 4.15 + Math.sin(i * 3) * 0.15;
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42 + (i % 3) * 0.14, 1), rockMat);
+        rock.scale.set(1.2, 0.65, 1.0);
+        rock.position.set(Math.cos(ang) * r, 0.16, ZONES.pond.z + Math.sin(ang) * r);
+        rock.castShadow = true;
+        rock.receiveShadow = true;
+        scene.add(rock);
+      }
+
+      // Cobblestone / Sandy Stepping Paths connecting zones
+      createPathLine(0, 7.5, -7.8, -1.5, 11);   // Plaza -> Camel Pen gate
+      createPathLine(0, 7.5, 9.2, 7.5, 9);      // Plaza -> Sheep Pasture
+      createPathLine(0, 4.5, 12.2, -9.2, 13);   // Plaza -> Zakat Tent
+
+      // Rolling outer sand dunes
+      const duneMat = matStandard(0xeec07b, 0.95);
+      const dunePositions = [
+        [-32, -24, 14, 4.5], [28, -28, 16, 5.2], [34, 14, 15, 4.8],
+        [-34, 18, 15, 4.6], [0, -36, 20, 5.8], [0, 34, 18, 4.2]
+      ];
+      dunePositions.forEach(([x, z, r, h]) => {
+        const dune = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 12), duneMat);
+        dune.scale.set(1.4, h / r, 1.1);
+        dune.position.set(x, -0.4, z);
+        dune.receiveShadow = true;
+        scene.add(dune);
+      });
+
+      // Camel Pen Fences (East gate open)
+      buildFenceBox(ZONES.camelPen.x, ZONES.camelPen.z, ZONES.camelPen.w, ZONES.camelPen.d, 'east');
+      // Camel Pen Shade Canopy & Hay Bales
+      buildShadeAwning(-18.5, -6, 4.2, 3.2, 0xe87b35);
+      buildHayBale(-18, -5);
+      buildHayBale(-17, -6.2);
+
+      // Sheep Pasture Fences (West gate open)
+      buildFenceBox(ZONES.sheepPasture.x, ZONES.sheepPasture.z, ZONES.sheepPasture.w, ZONES.sheepPasture.d, 'west');
+
+      // Interactive Ground Pads for Sheep Add/Remove
+      buildActionPad(ZONES.addPad.x, ZONES.addPad.z, 0x16a34a, 0x86efac);
+      buildActionPad(ZONES.removePad.x, ZONES.removePad.z, 0x7c52aa, 0xd8b4fe);
+
+      // Zakat Receiving Pavilion (بيت الزكاة)
+      buildZakatPavilion(ZONES.zakatTent.x, ZONES.zakatTent.z);
+
+      // Oasis Adobe Houses & Market Stall
+      buildAdobeHouse(-17, -16, 0xf8e8d4, 0xd97745);
+      buildAdobeHouse(-4, -18, 0xfdf1e2, 0x0096cc);
+      buildMarketStall(-13, 12);
+
+      // Date Palm Trees
+      const palmCoords = [
+        [-6, -6.5], [5.8, -6.2], [-6.2, 1.8], [6.2, 1.5],
+        [-22, -8], [-22, 6], [22, 15], [22, -3],
+        [4, -19], [-12, -20], [18, -20], [-20, 16], [8, 19], [-8, 18]
+      ];
+      palmCoords.forEach(([px, pz], idx) => {
+        const tree = buildPalmTree(px, pz, 0.9 + (idx % 3) * 0.14);
+        palmTrees.push(tree);
+        COLLIDERS.push({ x: px, z: pz, r: 0.7 });
+      });
+
+      // Fluffy Pixar Clouds
+      for (let i = 0; i < 7; i++) {
+        const cloud = buildCloud();
+        cloud.position.set(-28 + i * 10, 19 + (i % 3) * 2.5, -24 + (i % 2) * 14);
+        clouds.push({ mesh: cloud, speed: 0.25 + (i % 3) * 0.12 });
+        scene.add(cloud);
+      }
+    }
+
+    function createPathLine(x1, z1, x2, z2, steps) {
+      const stoneMat = matStandard(0xe3cbb0, 0.9);
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const px = lerpNum(x1, x2, t) + Math.sin(i * 1.4) * 0.22;
+        const pz = lerpNum(z1, z2, t) + Math.cos(i * 1.4) * 0.22;
+        const stone = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.08, 10), stoneMat);
+        stone.position.set(px, 0.05, pz);
+        stone.receiveShadow = true;
+        scene.add(stone);
+      }
+    }
+
+    function buildFenceBox(cx, cz, w, d, openSide) {
+      const postMat = matStandard(0x8d5b34, 0.85);
+      const railMat = matStandard(0xb67c4c, 0.85);
+      const halfW = w / 2;
+      const halfD = d / 2;
+      const step = 2.4;
+
+      function placeSegment(x1, z1, x2, z2, hasGate) {
+        const dist = Math.hypot(x2 - x1, z2 - z1);
+        const count = Math.max(2, Math.round(dist / step));
+        for (let i = 0; i <= count; i++) {
+          const t = i / count;
+          if (hasGate && t > 0.3 && t < 0.7) continue;
+          const x = lerpNum(x1, x2, t);
+          const z = lerpNum(z1, z2, t);
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 1.35, 8), postMat);
+          post.position.set(x, 0.68, z);
+          post.castShadow = true;
+          post.receiveShadow = true;
+          scene.add(post);
+        }
+        // Horizontal rails
+        const dx = x2 - x1;
+        const dz = z2 - z1;
+        const ang = Math.atan2(dx, dz);
+        if (!hasGate) {
+          [0.5, 0.98].forEach(ry => {
+            const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, dist), railMat);
+            rail.position.set((x1 + x2) / 2, ry, (z1 + z2) / 2);
+            rail.rotation.y = ang;
+            rail.castShadow = true;
+            scene.add(rail);
+          });
+        } else {
+          // Two shorter rails leaving center gate open
+          [[0, 0.3], [0.7, 1]].forEach(([a, b]) => {
+            const sx = lerpNum(x1, x2, a);
+            const sz = lerpNum(z1, z2, a);
+            const ex = lerpNum(x1, x2, b);
+            const ez = lerpNum(z1, z2, b);
+            const subDist = Math.hypot(ex - sx, ez - sz);
+            [0.5, 0.98].forEach(ry => {
+              const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, subDist), railMat);
+              rail.position.set((sx + ex) / 2, ry, (sz + ez) / 2);
+              rail.rotation.y = ang;
+              rail.castShadow = true;
+              scene.add(rail);
+            });
+          });
+        }
+      }
+
+      placeSegment(cx - halfW, cz - halfD, cx + halfW, cz - halfD, openSide === 'north');
+      placeSegment(cx + halfW, cz - halfD, cx + halfW, cz + halfD, openSide === 'east');
+      placeSegment(cx + halfW, cz + halfD, cx - halfW, cz + halfD, openSide === 'south');
+      placeSegment(cx - halfW, cz + halfD, cx - halfW, cz - halfD, openSide === 'west');
+    }
+
+    function buildShadeAwning(x, z, w, d, colorHex) {
+      const poleMat = matStandard(0x7c4d2b, 0.8);
+      [[-w/2, -d/2], [w/2, -d/2], [-w/2, d/2], [w/2, d/2]].forEach(([ox, oz]) => {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 2.7, 8), poleMat);
+        pole.position.set(x + ox, 1.35, z + oz);
+        pole.castShadow = true;
+        scene.add(pole);
+      });
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.16, d + 0.4), matStandard(colorHex, 0.75));
+      roof.position.set(x, 2.7, z);
+      roof.rotation.z = 0.08;
+      roof.castShadow = true;
+      scene.add(roof);
+    }
+
+    function buildHayBale(x, z) {
+      const hay = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.9, 12), matStandard(0xeab308, 0.9));
+      hay.rotation.z = Math.PI / 2;
+      hay.position.set(x, 0.45, z);
+      hay.castShadow = true;
+      hay.receiveShadow = true;
+      scene.add(hay);
+    }
+
+    function buildActionPad(x, z, ringHex, fillHex) {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.45, 0.12, 10, 28),
+        matStandard(ringHex, 0.4)
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(x, 0.12, z);
+      scene.add(ring);
+
+      const disc = new THREE.Mesh(
+        new THREE.CircleGeometry(1.38, 24),
+        new THREE.MeshStandardMaterial({ color: fillHex, roughness: 0.5, transparent: true, opacity: 0.75 })
+      );
+      disc.rotation.x = -Math.PI / 2;
+      disc.position.set(x, 0.1, z);
+      scene.add(disc);
+    }
+
+    function buildZakatPavilion(x, z) {
+      const group = new THREE.Group();
+      group.position.set(x, 0, z);
+
+      // Woven carpet platform
+      const rug = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.14, 5.0), matStandard(0xc2207f, 0.8));
+      rug.position.set(0, 0.08, 0);
+      rug.receiveShadow = true;
+      group.add(rug);
+
+      const rugInner = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.16, 4.0), matStandard(0xfef08a, 0.8));
+      rugInner.position.set(0, 0.09, 0);
+      rugInner.receiveShadow = true;
+      group.add(rugInner);
+
+      // 4 wooden poles
+      const poleMat = matStandard(0x7c4d2b, 0.7);
+      [[-2.4, -2.1], [2.4, -2.1], [-2.4, 2.1], [2.4, 2.1]].forEach(([px, pz]) => {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 3.6, 10), poleMat);
+        pole.position.set(px, 1.8, pz);
+        pole.castShadow = true;
+        group.add(pole);
+      });
+
+      // Colorful striped pyramid canopy
+      const canopyBase = new THREE.Mesh(new THREE.ConeGeometry(4.0, 2.2, 4), matStandard(0x0096cc, 0.65));
+      canopyBase.rotation.y = Math.PI / 4;
+      canopyBase.position.set(0, 4.4, 0);
+      canopyBase.castShadow = true;
+      group.add(canopyBase);
+
+      const canopyTop = new THREE.Mesh(new THREE.ConeGeometry(2.3, 1.3, 4), matStandard(0xf59e0b, 0.55));
+      canopyTop.rotation.y = Math.PI / 4;
+      canopyTop.position.set(0, 5.0, 0);
+      group.add(canopyTop);
+
+      const finial = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 12), matStandard(0xfacc15, 0.3, 0.5));
+      finial.position.set(0, 5.8, 0);
+      group.add(finial);
+
+      // Friendly Zakat Collector NPC (آميل الزكاة) inside tent
+      const npc = new THREE.Group();
+      npc.position.set(0.6, 0.16, -0.6);
+      npc.rotation.y = -0.6;
+      const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.52, 1.15, 12), matStandard(0x0f766e, 0.7));
+      robe.position.y = 0.58;
+      robe.castShadow = true;
+      npc.add(robe);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 16), matStandard(0xf1c29b, 0.6));
+      head.position.y = 1.42;
+      head.castShadow = true;
+      npc.add(head);
+      const turban = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.14, 10, 16), matStandard(0xffffff, 0.6));
+      turban.rotation.x = Math.PI / 2;
+      turban.position.y = 1.65;
+      npc.add(turban);
+      const capTop = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 12), matStandard(0xf59e0b, 0.6));
+      capTop.position.y = 1.68;
+      npc.add(capTop);
+      zamilCollector = npc;
+      group.add(npc);
+
+      // Pulsing Delivery Beacon Ring in front of pavilion
+      beaconMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(2.1, 0.15, 12, 32),
+        new THREE.MeshStandardMaterial({
+          color: 0xc2207f,
+          emissive: 0xc2207f,
+          emissiveIntensity: 0.45,
+          roughness: 0.3
+        })
+      );
+      beaconMesh.rotation.x = Math.PI / 2;
+      beaconMesh.position.set(0, 0.18, 2.2);
+      group.add(beaconMesh);
+
+      scene.add(group);
+    }
+
+    function buildAdobeHouse(x, z, wallHex, trimHex) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      const body = new THREE.Mesh(new THREE.BoxGeometry(5.2, 3.4, 4.6), matStandard(wallHex, 0.85));
+      body.position.y = 1.7;
+      body.castShadow = true;
+      body.receiveShadow = true;
+      g.add(body);
+
+      const parapet = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.45, 4.9), matStandard(trimHex, 0.75));
+      parapet.position.y = 3.55;
+      parapet.castShadow = true;
+      g.add(parapet);
+
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(1.4, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), matStandard(trimHex, 0.7));
+      dome.position.y = 3.7;
+      dome.castShadow = true;
+      g.add(dome);
+
+      const door = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.9, 0.2), matStandard(0x6b4226, 0.8));
+      door.position.set(0, 0.95, 2.32);
+      g.add(door);
+
+      scene.add(g);
+    }
+
+    function buildMarketStall(x, z) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      const table = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.9, 1.6), matStandard(0xa16207, 0.8));
+      table.position.y = 0.45;
+      table.castShadow = true;
+      g.add(table);
+      buildShadeAwning(x, z, 3.6, 2.4, 0xc2207f);
+      // Date baskets
+      [[-0.8, 0.4], [0, 0.4], [0.8, 0.4]].forEach(([bx, bz], i) => {
+        const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.25, 0.4, 10), matStandard(0xd97706, 0.8));
+        basket.position.set(bx, 1.1, 0);
+        g.add(basket);
+        const dates = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), matStandard(i === 1 ? 0x22c55e : 0x7c2d12, 0.7));
+        dates.position.set(bx, 1.32, 0);
+        g.add(dates);
+      });
+      scene.add(g);
+    }
+
+    function buildPalmTree(x, z, scale) {
+      const tree = new THREE.Group();
+      tree.position.set(x, 0, z);
+      tree.scale.setScalar(scale || 1);
+
+      const trunkMat = matStandard(0x9a643b, 0.88);
+      let curY = 0;
+      let curX = 0;
+      const segs = 7;
+      for (let i = 0; i < segs; i++) {
+        const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.28 - i * 0.02, 0.34 - i * 0.02, 0.82, 9), trunkMat);
+        curX += Math.sin(i * 0.25) * 0.14;
+        curY += 0.72;
+        seg.position.set(curX, curY - 0.35, 0);
+        seg.rotation.z = -0.06 * i;
+        seg.castShadow = true;
+        tree.add(seg);
+      }
+
+      const crown = new THREE.Group();
+      crown.position.set(curX, curY + 0.1, 0);
+
+      // Golden Date Clusters
+      const dateMat = matStandard(0xd97706, 0.55);
+      for (let d = 0; d < 4; d++) {
+        const da = (d / 4) * Math.PI * 2;
+        const cluster = new THREE.Mesh(new THREE.SphereGeometry(0.26, 8, 8), dateMat);
+        cluster.scale.set(0.9, 1.4, 0.9);
+        cluster.position.set(Math.cos(da) * 0.42, -0.35, Math.sin(da) * 0.42);
+        crown.add(cluster);
+      }
+
+      // Lush Palm Fronds
+      const frondMat = matStandard(0x2ea043, 0.75);
+      for (let f = 0; f < 9; f++) {
+        const ang = (f / 9) * Math.PI * 2;
+        const frondGroup = new THREE.Group();
+        frondGroup.rotation.y = ang;
+        const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.55, 2.8, 6), frondMat);
+        leaf.scale.set(1.1, 1, 0.25);
+        leaf.rotation.x = Math.PI / 2.6;
+        leaf.position.set(0, 0.15, 1.35);
+        leaf.castShadow = true;
+        frondGroup.add(leaf);
+        crown.add(frondGroup);
+      }
+
+      tree.add(crown);
+      tree.userData.crown = crown;
+      tree.userData.phase = x * 0.3 + z * 0.2;
+      scene.add(tree);
+      return tree;
+    }
+
+    function buildCloud() {
+      const g = new THREE.Group();
+      const cMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 });
+      [[0, 0, 0, 1.5], [1.3, -0.2, 0.2, 1.15], [-1.3, -0.25, -0.1, 1.1], [0.4, 0.5, 0, 1.1]].forEach(([x, y, z, r]) => {
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), cMat);
+        puff.position.set(x, y, z);
+        g.add(puff);
+      });
+      return g;
+    }
+
+    function buildPlayerCharacter() {
+      playerGroup = new THREE.Group();
+      playerGroup.position.set(playerPos.x, playerPos.y, playerPos.z);
+
+      const skinMat = matStandard(0xf5c49e, 0.6);
+      const tunicMat = matStandard(0x0096cc, 0.68);
+      const vestMat = matStandard(0xc2207f, 0.65);
+      const scarfMat = matStandard(0xffffff, 0.7);
+      const agalMat = matStandard(0xf59e0b, 0.4, 0.3);
+      const bootMat = matStandard(0x5c3a21, 0.75);
+      const eyeMat = matStandard(0x1e1b18, 0.2);
+
+      // Torso
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.85, 14), tunicMat);
+      torso.position.y = 0.88;
+      torso.castShadow = true;
+      playerGroup.add(torso);
+
+      // Cute vest
+      const vest = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.52, 14), vestMat);
+      vest.position.y = 0.96;
+      vest.castShadow = true;
+      playerGroup.add(vest);
+
+      // Head (Pixar big-head cute proportions)
+      const headGroup = new THREE.Group();
+      headGroup.position.y = 1.62;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 18), skinMat);
+      head.castShadow = true;
+      headGroup.add(head);
+
+      // Eyes + white sparkle
+      [-0.14, 0.14].forEach(ex => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), eyeMat);
+        eye.position.set(ex, 0.03, 0.37);
+        headGroup.add(eye);
+        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), scarfMat);
+        glint.position.set(ex + 0.02, 0.055, 0.42);
+        headGroup.add(glint);
+      });
+
+      // Keffiyeh headscarf + gold agal
+      const hood = new THREE.Mesh(new THREE.SphereGeometry(0.45, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.6), scarfMat);
+      hood.rotation.x = -0.22;
+      hood.position.y = 0.05;
+      hood.castShadow = true;
+      headGroup.add(hood);
+
+      const agal = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.055, 10, 20), agalMat);
+      agal.rotation.x = Math.PI / 2 - 0.18;
+      agal.position.y = 0.24;
+      headGroup.add(agal);
+
+      playerGroup.add(headGroup);
+      playerParts.head = headGroup;
+
+      // Arms
+      function makeArm(side) {
+        const pivot = new THREE.Group();
+        pivot.position.set(side * 0.44, 1.2, 0);
+        const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.38, 6, 8), tunicMat);
+        arm.position.y = -0.22;
+        arm.castShadow = true;
+        pivot.add(arm);
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), skinMat);
+        hand.position.y = -0.45;
+        pivot.add(hand);
+        playerGroup.add(pivot);
+        return pivot;
+      }
+      playerParts.leftArm = makeArm(-1);
+      playerParts.rightArm = makeArm(1);
+
+      // Legs
+      function makeLeg(side) {
+        const pivot = new THREE.Group();
+        pivot.position.set(side * 0.18, 0.48, 0);
+        const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.28, 6, 8), bootMat);
+        leg.position.y = -0.22;
+        leg.castShadow = true;
+        pivot.add(leg);
+        playerGroup.add(pivot);
+        return pivot;
+      }
+      playerParts.leftLeg = makeLeg(-1);
+      playerParts.rightLeg = makeLeg(1);
+
+      scene.add(playerGroup);
+    }
+
+    function createCamelMesh(index) {
+      const g = new THREE.Group();
+      const coatColors = [0xdba262, 0xc98c4d, 0xe2b377, 0xba7d43];
+      const coatMat = matStandard(coatColors[index % coatColors.length], 0.78);
+      const darkMat = matStandard(0x3a2618, 0.4);
+      const whiteMat = matStandard(0xffffff, 0.3);
+
+      // Rounded body
+      const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.58, 0.95, 8, 14), coatMat);
+      body.rotation.x = Math.PI / 2;
+      body.position.y = 1.35;
+      body.castShadow = true;
+      g.add(body);
+
+      // Fluffy hump (سنام)
+      const hump = new THREE.Mesh(new THREE.SphereGeometry(0.52, 14, 12), coatMat);
+      hump.scale.set(0.88, 1.15, 1.0);
+      hump.position.set(0, 1.88, -0.08);
+      hump.castShadow = true;
+      g.add(hump);
+
+      // Curved neck + cute head
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 1.05, 10), coatMat);
+      neck.position.set(0, 1.88, 0.82);
+      neck.rotation.x = 0.36;
+      neck.castShadow = true;
+      g.add(neck);
+
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 2.38, 1.08);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 12), coatMat);
+      head.scale.set(0.88, 0.88, 1.25);
+      head.castShadow = true;
+      headGroup.add(head);
+
+      // Friendly eyes
+      [-0.22, 0.22].forEach(ex => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), darkMat);
+        eye.position.set(ex, 0.08, 0.14);
+        headGroup.add(eye);
+        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), whiteMat);
+        glint.position.set(ex * 1.05, 0.1, 0.18);
+        headGroup.add(glint);
+      });
+
+      // Cute ears
+      [-0.24, 0.24].forEach(ex => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), coatMat);
+        ear.scale.set(0.6, 1.2, 0.5);
+        ear.position.set(ex, 0.26, -0.08);
+        headGroup.add(ear);
+      });
+
+      g.add(headGroup);
+
+      // 4 legs
+      [[-0.3, 0.52], [0.3, 0.52], [-0.3, -0.52], [0.3, -0.52]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 1.15, 8), coatMat);
+        leg.position.set(lx, 0.58, lz);
+        leg.castShadow = true;
+        g.add(leg);
+      });
+
+      // Counting ring on ground under camel
+      const ringMat = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        emissive: 0xf59e0b,
+        emissiveIntensity: 0.35,
+        roughness: 0.4
+      });
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.07, 8, 24), ringMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.09;
+      g.add(ring);
+
+      return { group: g, head: headGroup, ringMat: ringMat, ring: ring };
+    }
+
+    function createSheepMesh() {
+      const g = new THREE.Group();
+      const woolMat = matStandard(0xfffaf0, 0.92);
+      const faceMat = matStandard(0x4a3525, 0.68);
+      const earMat = matStandard(0xf9a8d4, 0.7);
+      const whiteMat = matStandard(0xffffff, 0.2);
+
+      // Cloud-like wool cluster
+      const woolOffsets = [
+        [0, 0.62, 0, 0.46],
+        [0.24, 0.62, 0.14, 0.34],
+        [-0.24, 0.62, 0.14, 0.34],
+        [0.2, 0.64, -0.2, 0.34],
+        [-0.2, 0.64, -0.2, 0.34],
+        [0, 0.82, -0.05, 0.36],
+        [0, 0.64, -0.34, 0.28]
+      ];
+      woolOffsets.forEach(([x, y, z, r]) => {
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), woolMat);
+        puff.position.set(x, y, z);
+        puff.castShadow = true;
+        g.add(puff);
+      });
+
+      // Cute head
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), faceMat);
+      head.scale.set(0.95, 0.92, 1.15);
+      head.position.set(0, 0.72, 0.46);
+      head.castShadow = true;
+      g.add(head);
+
+      // Big friendly eyes
+      [-0.11, 0.11].forEach(ex => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), whiteMat);
+        eye.position.set(ex, 0.78, 0.65);
+        g.add(eye);
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 6), faceMat);
+        pupil.position.set(ex, 0.78, 0.69);
+        g.add(pupil);
+      });
+
+      // Floppy ears
+      [-0.22, 0.22].forEach(ex => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), earMat);
+        ear.scale.set(1.4, 0.55, 0.6);
+        ear.position.set(ex, 0.76, 0.38);
+        g.add(ear);
+      });
+
+      // 4 legs
+      [[-0.18, 0.2], [0.18, 0.2], [-0.18, -0.2], [0.18, -0.2]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.42, 8), faceMat);
+        leg.position.set(lx, 0.21, lz);
+        leg.castShadow = true;
+        g.add(leg);
+      });
+
+      return g;
+    }
+
+    function buildPastureSheep() {
+      const coords = [
+        [13.5, 7.5], [16.5, 7.2], [14.8, 10.5],
+        [17.8, 11.2], [12.5, 11.5], [16.2, 9.0]
+      ];
+      coords.forEach(([sx, sz], i) => {
+        const mesh = createSheepMesh();
+        mesh.position.set(sx, 0, sz);
+        mesh.rotation.y = i * 1.1;
+        scene.add(mesh);
+        pastureSheep.push({ mesh: mesh, baseX: sx, baseZ: sz, phase: i * 1.4 });
+      });
+    }
+
+    function buildGuideArrow() {
+      const g = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0xc2207f,
+        emissive: 0xc2207f,
+        emissiveIntensity: 0.45,
+        roughness: 0.3
+      });
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.9, 12), mat);
+      cone.rotation.x = Math.PI;
+      g.add(cone);
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.5, 10), mat);
+      stem.position.y = 0.65;
+      g.add(stem);
+      guideArrowMesh = g;
+      scene.add(g);
+    }
+
+    function spawnCamelsForLevel(count) {
+      if (!scene) return;
+      // Remove existing camels
+      camels.forEach(c => scene.remove(c.obj.group));
+      camels = [];
+
+      // Arrange evenly inside Camel Pen with comfortable spacing
+      const cols = count <= 5 ? 3 : (count <= 12 ? 4 : 5);
+      const rows = Math.ceil(count / cols);
+      const spanX = ZONES.camelPen.w - 3.6;
+      const spanZ = ZONES.camelPen.d - 4.0;
+
+      for (let i = 0; i < count; i++) {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const rx = cols === 1 ? 0 : (col / (cols - 1) - 0.5) * spanX;
+        const rz = rows === 1 ? 0 : (row / (rows - 1) - 0.5) * spanZ;
+        const jitterX = Math.sin(i * 2.3) * 0.45;
+        const jitterZ = Math.cos(i * 1.7) * 0.45;
+
+        const obj = createCamelMesh(i);
+        const cx = ZONES.camelPen.x + rx + jitterX;
+        const cz = ZONES.camelPen.z + rz + jitterZ;
+        obj.group.position.set(cx, 0, cz);
+        obj.group.rotation.y = (i * 1.37) % (Math.PI * 2);
+        scene.add(obj.group);
+
+        camels.push({
+          id: i + 1,
+          obj: obj,
+          counted: false,
+          countOrder: 0,
+          hopTimer: 0,
+          phase: i * 0.9
+        });
+      }
+    }
+
+    function syncFollowerSheepMeshes() {
+      if (!scene) return;
+      while (followerSheep.length < carriedSheepCount) {
+        const mesh = createSheepMesh();
+        mesh.position.set(playerPos.x + 1.2, 0, playerPos.z + 1.2);
+        scene.add(mesh);
+        followerSheep.push({ mesh: mesh, phase: followerSheep.length * 1.1 });
+      }
+      while (followerSheep.length > carriedSheepCount) {
+        const removed = followerSheep.pop();
+        if (removed) scene.remove(removed.mesh);
+      }
+    }
+
+    function spawnConfettiBurst(x, z) {
+      if (!scene) return;
+      const colors = [0xc2207f, 0x0096cc, 0x7c52aa, 0xfacc15, 0x22c55e];
+      for (let i = 0; i < 42; i++) {
+        const m = new THREE.Mesh(
+          new THREE.BoxGeometry(0.18, 0.18, 0.05),
+          matStandard(colors[i % colors.length], 0.4)
+        );
+        m.position.set(x, 1.5, z);
+        scene.add(m);
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 2.5 + Math.random() * 5.0;
+        confettiParticles.push({
+          mesh: m,
+          vx: Math.cos(ang) * spd,
+          vy: 5.5 + Math.random() * 5.5,
+          vz: Math.sin(ang) * spd,
+          life: 2.2
+        });
+      }
+    }
+
+    // =========================================================================
+    // 5. CAMERA & INPUT CONTROLS (Keyboard + Mouse Orbit + Mobile Joystick)
+    // =========================================================================
+    function bindCanvasCameraControls(canvas) {
+      canvas.addEventListener('pointerdown', (e) => {
+        isDraggingCam = true;
+        lastPointerX = e.clientX;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!isDraggingCam) return;
+        const dx = e.clientX - lastPointerX;
+        lastPointerX = e.clientX;
+        camYaw -= dx * 0.0055;
+      });
+      window.addEventListener('pointerup', () => {
+        isDraggingCam = false;
+      });
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        camZoom = clampNum(camZoom + e.deltaY * 0.0008, 0.72, 1.45);
+      }, { passive: false });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if ((e.code === 'Space' || e.code === 'KeyE') && levelActive) {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag !== 'BUTTON' && tag !== 'INPUT') {
+          e.preventDefault();
+          handleContextAction();
+        }
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      keys[e.code] = false;
+    });
+
+    function initJoystick() {
+      const zone = document.getElementById('joystick-zone');
+      const knob = document.getElementById('joystick-knob');
+      if (!zone || !knob) return;
+
+      let activeId = null;
+      const maxR = 38;
+
+      function updateStick(clientX, clientY) {
+        const rect = zone.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        let dx = clientX - cx;
+        let dy = clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > maxR) {
+          dx = (dx / dist) * maxR;
+          dy = (dy / dist) * maxR;
+        }
+        knob.style.transform = `translate(${dx}px, ${dy}px)`;
+        joyVec.x = dx / maxR;
+        joyVec.y = dy / maxR;
+      }
+
+      zone.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        activeId = e.pointerId;
+        zone.setPointerCapture(e.pointerId);
+        updateStick(e.clientX, e.clientY);
+      });
+      zone.addEventListener('pointermove', (e) => {
+        if (activeId !== e.pointerId) return;
+        updateStick(e.clientX, e.clientY);
+      });
+      function resetStick(e) {
+        if (activeId !== e.pointerId) return;
+        activeId = null;
+        knob.style.transform = `translate(0px, 0px)`;
+        joyVec.x = 0;
+        joyVec.y = 0;
+      }
+      zone.addEventListener('pointerup', resetStick);
+      zone.addEventListener('pointercancel', resetStick);
+    }
+
+    function onResize() {
+      const container = document.getElementById('game-viewport');
+      if (!container || !renderer || !camera) return;
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || 500;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+
+    // =========================================================================
+    // 6. GAMEPLAY LOOP, COUNTING, SHEEP HERDING & ZAKAT DELIVERY
+    // =========================================================================
+    let lastTime = performance.now();
+    let secondAccum = 0;
+    let padCooldown = 0;
+    const badgePool = [];
+
+    function gameLoop(now) {
+      animFrameId = requestAnimationFrame(gameLoop);
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (levelActive) {
+        secondAccum += dt;
+        if (secondAccum >= 1) {
+          secondAccum -= 1;
+          levelElapsedSec += 1;
+          updateTimerHUD();
+        }
+        updatePlayerMovement(dt);
+        checkZoneInteractions(dt);
+      }
+
+      animateWorld(now * 0.001, dt);
+      updateCamera();
+      updateProjectedLabels();
+
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
+      }
+    }
+
+    function updatePlayerMovement(dt) {
+      let ix = 0;
+      let iz = 0;
+      if (keys['KeyW'] || keys['ArrowUp']) iz -= 1;
+      if (keys['KeyS'] || keys['ArrowDown']) iz += 1;
+      if (keys['KeyA'] || keys['ArrowLeft']) ix -= 1;
+      if (keys['KeyD'] || keys['ArrowRight']) ix += 1;
+
+      if (Math.abs(joyVec.x) > 0.1 || Math.abs(joyVec.y) > 0.1) {
+        ix += joyVec.x;
+        iz += joyVec.y;
+      }
+
+      const mag = Math.hypot(ix, iz);
+      const isSprinting = keys['ShiftLeft'] || keys['ShiftRight'] || mobileSprint;
+      const speed = isSprinting ? 10.5 : 6.8;
+
+      if (mag > 0.05) {
+        const nx = ix / Math.max(1, mag);
+        const nz = iz / Math.max(1, mag);
+
+        // Rotate movement relative to camera yaw
+        const sinY = Math.sin(camYaw);
+        const cosY = Math.cos(camYaw);
+        const wx = nx * cosY + nz * sinY;
+        const wz = -nx * sinY + nz * cosY;
+
+        playerPos.x += wx * speed * dt;
+        playerPos.z += wz * speed * dt;
+
+        // World bounds
+        playerPos.x = clampNum(playerPos.x, -23.5, 23.5);
+        playerPos.z = clampNum(playerPos.z, -21, 20.5);
+
+        // Soft circular collision resolution
+        for (let i = 0; i < COLLIDERS.length; i++) {
+          const c = COLLIDERS[i];
+          const dx = playerPos.x - c.x;
+          const dz = playerPos.z - c.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist < c.r && dist > 0.001) {
+            const push = c.r - dist;
+            playerPos.x += (dx / dist) * push;
+            playerPos.z += (dz / dist) * push;
+          }
+        }
+
+        // Smooth facing angle
+        const targetYaw = Math.atan2(wx, wz);
+        let diff = targetYaw - playerYaw;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        playerYaw += diff * Math.min(1, dt * 12);
+
+        // Walk cycle animation
+        walkPhase += dt * (isSprinting ? 16 : 11);
+        const swing = Math.sin(walkPhase) * 0.65;
+        if (playerParts.leftLeg) playerParts.leftLeg.rotation.x = swing;
+        if (playerParts.rightLeg) playerParts.rightLeg.rotation.x = -swing;
+        if (playerParts.leftArm) playerParts.leftArm.rotation.x = -swing * 0.85;
+        if (playerParts.rightArm) playerParts.rightArm.rotation.x = swing * 0.85;
+        if (playerGroup) playerGroup.position.y = Math.abs(Math.sin(walkPhase)) * 0.14;
+
+        // Record trail for sheep followers
+        if (playerTrail.length === 0 || Math.hypot(playerPos.x - playerTrail[0].x, playerPos.z - playerTrail[0].z) > 0.25) {
+          playerTrail.unshift({ x: playerPos.x, z: playerPos.z });
+          if (playerTrail.length > 90) playerTrail.pop();
+        }
+      } else {
+        // Idle relax
+        if (playerParts.leftLeg) playerParts.leftLeg.rotation.x *= 0.82;
+        if (playerParts.rightLeg) playerParts.rightLeg.rotation.x *= 0.82;
+        if (playerParts.leftArm) playerParts.leftArm.rotation.x *= 0.82;
+        if (playerParts.rightArm) playerParts.rightArm.rotation.x *= 0.82;
+        if (playerGroup) playerGroup.position.y *= 0.82;
+      }
+
+      if (playerGroup) {
+        playerGroup.position.x = playerPos.x;
+        playerGroup.position.z = playerPos.z;
+        playerGroup.rotation.y = playerYaw;
+      }
+
+      // Update follower sheep positions smoothly along playerTrail
+      for (let i = 0; i < followerSheep.length; i++) {
+        const sh = followerSheep[i];
+        const trailIdx = Math.min(playerTrail.length - 1, (i + 1) * 7);
+        const target = playerTrail[trailIdx] || playerPos;
+        const dx = target.x - sh.mesh.position.x;
+        const dz = target.z - sh.mesh.position.z;
+        const d = Math.hypot(dx, dz);
+        if (d > 0.15) {
+          sh.mesh.position.x += dx * Math.min(1, dt * 6);
+          sh.mesh.position.z += dz * Math.min(1, dt * 6);
+          sh.mesh.rotation.y = Math.atan2(dx, dz);
+          sh.mesh.position.y = Math.abs(Math.sin(walkPhase + i)) * 0.12;
+        } else {
+          sh.mesh.position.y *= 0.85;
+        }
+      }
+    }
+
+    function checkZoneInteractions(dt) {
+      if (padCooldown > 0) padCooldown -= dt;
+
+      // 1. Auto-count camels when player gets within 2.5 units
+      const lvl = LEVELS[currentLevelIdx];
+      let countedNow = false;
+      for (let i = 0; i < camels.length; i++) {
+        const c = camels[i];
+        if (!c.counted) {
+          const dist = Math.hypot(playerPos.x - c.obj.group.position.x, playerPos.z - c.obj.group.position.z);
+          if (dist < 2.55) {
+            c.counted = true;
+            c.hopTimer = 0.6;
+            countedCamelIds.add(c.id);
+            c.countOrder = countedCamelIds.size;
+            c.obj.ringMat.color.setHex(0x16a34a);
+            c.obj.ringMat.emissive.setHex(0x16a34a);
+            playSfx('count');
+            countedNow = true;
+            if (countedCamelIds.size === lvl.camelCount) {
+              showToast(`นับอูฐครบ ${lvl.camelCount} ตัวแล้ว! เกณฑ์นิศอบ: ${lvl.arabicAmount}`, `toast-success`);
+            }
+          }
+        }
+      }
+      if (countedNow) updateMissionHUD();
+
+      // 2. Check Sheep Add/Remove Pads
+      const distAdd = Math.hypot(playerPos.x - ZONES.addPad.x, playerPos.z - ZONES.addPad.z);
+      const distRem = Math.hypot(playerPos.x - ZONES.removePad.x, playerPos.z - ZONES.removePad.z);
+      if (padCooldown <= 0) {
+        if (distAdd < 1.55) {
+          padCooldown = 0.75;
+          addSheep();
+        } else if (distRem < 1.55) {
+          padCooldown = 0.75;
+          removeSheep();
+        }
+      }
+
+      // 3. Update Contextual Prompt Card & Buttons
+      const nearPasture = Math.hypot(playerPos.x - ZONES.sheepPasture.x, playerPos.z - ZONES.sheepPasture.z) < 9.5;
+      const nearZakat = Math.hypot(playerPos.x - ZONES.zakatTent.x, playerPos.z - (ZONES.zakatTent.z + 2.2)) < 4.0;
+
+      const btnAdd = document.getElementById('btn-add-sheep');
+      const btnRem = document.getElementById('btn-remove-sheep');
+      const btnSub = document.getElementById('btn-submit-zakat');
+
+      if (btnAdd) btnAdd.style.display = nearPasture ? 'inline-flex' : 'none';
+      if (btnRem) btnRem.style.display = (nearPasture && carriedSheepCount > 0) ? 'inline-flex' : 'none';
+      if (btnSub) btnSub.style.display = nearZakat ? 'inline-flex' : 'none';
+
+      updateContextualHint(nearPasture, nearZakat);
+    }
+
+    function animateWorld(t, dt) {
+      // Sway palm crowns gently
+      for (let i = 0; i < palmTrees.length; i++) {
+        const tree = palmTrees[i];
+        if (tree.userData.crown) {
+          tree.userData.crown.rotation.z = Math.sin(t * 1.3 + tree.userData.phase) * 0.04;
+          tree.userData.crown.rotation.x = Math.cos(t * 1.1 + tree.userData.phase) * 0.03;
+        }
+      }
+
+      // Drift clouds
+      for (let i = 0; i < clouds.length; i++) {
+        clouds[i].mesh.position.x += clouds[i].speed * dt;
+        if (clouds[i].mesh.position.x > 42) clouds[i].mesh.position.x = -42;
+      }
+
+      // Shimmer pond
+      if (waterMesh) {
+        waterMesh.position.y = 0.08 + Math.sin(t * 2.2) * 0.018;
+      }
+
+      // Animate camels (gentle breathing + count hop)
+      for (let i = 0; i < camels.length; i++) {
+        const c = camels[i];
+        if (c.hopTimer > 0) {
+          c.hopTimer = Math.max(0, c.hopTimer - dt);
+          c.obj.group.position.y = Math.sin((c.hopTimer / 0.6) * Math.PI) * 0.75;
+        } else {
+          c.obj.group.position.y = 0;
+        }
+        c.obj.head.rotation.y = Math.sin(t * 1.4 + c.phase) * 0.16;
+        c.obj.head.rotation.x = Math.sin(t * 2.0 + c.phase) * 0.07;
+        if (!c.counted) {
+          const s = 1 + Math.sin(t * 4 + c.phase) * 0.06;
+          c.obj.ring.scale.set(s, s, 1);
+        } else {
+          c.obj.ring.scale.set(1, 1, 1);
+        }
+      }
+
+      // Animate pasture sheep grazing
+      for (let i = 0; i < pastureSheep.length; i++) {
+        const sh = pastureSheep[i];
+        sh.mesh.position.y = Math.max(0, Math.sin(t * 2.2 + sh.phase) * 0.06);
+      }
+
+      // Collector wave
+      if (zamilCollector) {
+        zamilCollector.rotation.y = -0.6 + Math.sin(t * 1.8) * 0.12;
+      }
+
+      // Beacon & Guide Arrow
+      const lvl = LEVELS[currentLevelIdx];
+      const allCounted = countedCamelIds.size >= lvl.camelCount;
+
+      if (beaconMesh) {
+        const pulse = 1 + Math.sin(t * 3.5) * 0.07;
+        beaconMesh.scale.set(pulse, pulse, 1);
+      }
+
+      if (guideArrowMesh) {
+        let tx = ZONES.camelPen.x;
+        let tz = ZONES.camelPen.z;
+        if (!allCounted) {
+          const nextCamel = camels.find(c => !c.counted);
+          if (nextCamel) {
+            tx = nextCamel.obj.group.position.x;
+            tz = nextCamel.obj.group.position.z;
+          }
+        } else if (carriedSheepCount !== lvl.expectedSheep) {
+          tx = carriedSheepCount < lvl.expectedSheep ? ZONES.addPad.x : ZONES.removePad.x;
+          tz = carriedSheepCount < lvl.expectedSheep ? ZONES.addPad.z : ZONES.removePad.z;
+        } else {
+          tx = ZONES.zakatTent.x;
+          tz = ZONES.zakatTent.z + 2.2;
+        }
+        guideArrowMesh.position.set(tx, 3.6 + Math.sin(t * 4) * 0.35, tz);
+        guideArrowMesh.rotation.y = t * 2.0;
+      }
+
+      // Confetti update
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.life -= dt;
+        p.vy -= 12 * dt;
+        p.mesh.position.x += p.vx * dt;
+        p.mesh.position.y += p.vy * dt;
+        p.mesh.position.z += p.vz * dt;
+        p.mesh.rotation.x += 6 * dt;
+        p.mesh.rotation.y += 5 * dt;
+        if (p.life <= 0 || p.mesh.position.y < 0) {
+          scene.remove(p.mesh);
+          confettiParticles.splice(i, 1);
+        }
+      }
+    }
+
+    function updateCamera() {
+      if (!camera) return;
+      const dist = 16.5 * camZoom;
+      const height = 12.2 * camZoom;
+      const targetX = playerPos.x + Math.sin(camYaw) * dist;
+      const targetZ = playerPos.z + Math.cos(camYaw) * dist;
+      camera.position.x += (targetX - camera.position.x) * 0.1;
+      camera.position.y += (height - camera.position.y) * 0.1;
+      camera.position.z += (targetZ - camera.position.z) * 0.1;
+      camera.lookAt(playerPos.x, 1.3, playerPos.z);
+    }
+
+    function updateProjectedLabels() {
+      const container = document.getElementById('world-labels');
+      const vp = document.getElementById('game-viewport');
+      if (!container || !vp || !camera || !renderer || typeof THREE === 'undefined') return;
+
+      const w = vp.clientWidth;
+      const h = vp.clientHeight;
+      if (!w || !h) return;
+
+      const staticTags = [
+        { id: 'tag-camel', text: `คอกอูฐ (${countedCamelIds.size}/${LEVELS[currentLevelIdx].camelCount})`, x: ZONES.camelPen.x, y: 3.3, z: ZONES.camelPen.z - 5, cls: 'zone-camel' },
+        { id: 'tag-sheep', text: `ทุ่งแกะ جذعة ضأن (อายุ 1 ปี)`, x: ZONES.sheepPasture.x, y: 2.3, z: ZONES.sheepPasture.z, cls: 'zone-sheep' },
+        { id: 'tag-zakat', text: `จุดรับซะกาต`, x: ZONES.zakatTent.x, y: 6.2, z: ZONES.zakatTent.z, cls: 'zone-zakat' },
+        { id: 'tag-add', text: `+1 พาแกะ`, x: ZONES.addPad.x, y: 1.1, z: ZONES.addPad.z, cls: 'zone-sheep' },
+        { id: 'tag-rem', text: `-1 ปล่อยแกะ`, x: ZONES.removePad.x, y: 1.1, z: ZONES.removePad.z, cls: '' }
+      ];
+
+      staticTags.forEach(item => {
+        let el = document.getElementById(item.id);
+        if (!el) {
+          el = document.createElement('div');
+          el.id = item.id;
+          el.className = `world-tag ${item.cls}`;
+          container.appendChild(el);
+        }
+        el.textContent = item.text;
+        const vec = new THREE.Vector3(item.x, item.y, item.z).project(camera);
+        if (!vec || typeof vec.z !== 'number' || vec.z > 1 || vec.z < -1) {
+          el.style.opacity = '0';
+        } else {
+          const sx = (vec.x * 0.5 + 0.5) * w;
+          const sy = (-vec.y * 0.5 + 0.5) * h;
+          el.style.opacity = '1';
+          el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -100%)`;
+        }
+      });
+
+      // Camel number / '?' badges
+      while (badgePool.length < camels.length) {
+        const b = document.createElement('div');
+        b.className = 'camel-badge uncounted';
+        container.appendChild(b);
+        badgePool.push(b);
+      }
+      for (let i = 0; i < badgePool.length; i++) {
+        const b = badgePool[i];
+        if (i >= camels.length) {
+          b.style.display = 'none';
+          continue;
+        }
+        const c = camels[i];
+        const vec = new THREE.Vector3(
+          c.obj.group.position.x,
+          3.15,
+          c.obj.group.position.z
+        ).project(camera);
+        if (!vec || typeof vec.z !== 'number' || vec.z > 1 || vec.z < -1) {
+          b.style.display = 'none';
+        } else {
+          const sx = (vec.x * 0.5 + 0.5) * w;
+          const sy = (-vec.y * 0.5 + 0.5) * h;
+          b.style.display = 'flex';
+          b.className = c.counted ? 'camel-badge counted' : 'camel-badge uncounted';
+          b.textContent = c.counted ? `${c.countOrder}` : `?`;
+          b.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -100%)`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. PLAYER ACTIONS & HUD UPDATES (Hoisted function declarations)
+    // =========================================================================
+    function addSheep() {
+      if (!levelActive) return;
+      if (carriedSheepCount >= 6) {
+        showToast(`พาแกะได้สูงสุดครั้งละ 6 ตัว (สำหรับด่านนี้ต้องการ ${LEVELS[currentLevelIdx].expectedSheep} ตัว)`, `toast-warning`);
+        playSfx('hint');
+        return;
+      }
+      carriedSheepCount += 1;
+      syncFollowerSheepMeshes();
+      playSfx('sheepAdd');
+      showToast(`พาแกะ جذعة ضأن (อายุ 1 ปี) เพิ่ม +1 ตัว (รวม ${carriedSheepCount} ตัว)`, `toast-success`);
+      updateMissionHUD();
+    }
+
+    function removeSheep() {
+      if (!levelActive) return;
+      if (carriedSheepCount <= 0) {
+        showToast(`ตอนนี้ยังไม่ได้พาแกะมาด้วยเลย`, `toast-warning`);
+        return;
+      }
+      carriedSheepCount -= 1;
+      syncFollowerSheepMeshes();
+      playSfx('sheepRemove');
+      showToast(`ส่งแกะกลับเข้าทุ่งแล้ว (คงเหลือ ${carriedSheepCount} ตัว)`, ``);
+      updateMissionHUD();
+    }
+
+    function handleContextAction() {
+      if (!levelActive) return;
+      const nearZakat = Math.hypot(playerPos.x - ZONES.zakatTent.x, playerPos.z - (ZONES.zakatTent.z + 2.2)) < 4.2;
+      const nearAdd = Math.hypot(playerPos.x - ZONES.addPad.x, playerPos.z - ZONES.addPad.z) < 2.6;
+      const nearRem = Math.hypot(playerPos.x - ZONES.removePad.x, playerPos.z - ZONES.removePad.z) < 2.6;
+      const nearPasture = Math.hypot(playerPos.x - ZONES.sheepPasture.x, playerPos.z - ZONES.sheepPasture.z) < 9.5;
+
+      if (nearZakat) {
+        attemptZakatDelivery();
+      } else if (nearRem) {
+        removeSheep();
+      } else if (nearAdd || nearPasture) {
+        addSheep();
+      } else {
+        // Check if player is near an uncounted camel
+        const lvl = LEVELS[currentLevelIdx];
+        if (countedCamelIds.size < lvl.camelCount) {
+          showToast(`เดินเข้าไปใกล้ตัวอูฐในคอกเพื่อนับให้ครบ (${countedCamelIds.size}/${lvl.camelCount})`, ``);
+        } else {
+          showToast(`เดินไปที่ทุ่งแกะหรือจุดรับซะกาตตามลูกศรนำทาง`, ``);
+        }
+      }
+    }
+
+    function attemptZakatDelivery() {
+      if (!levelActive || levelCompletedThisRun) return;
+      const lvl = LEVELS[currentLevelIdx];
+
+      if (countedCamelIds.size < lvl.camelCount) {
+        playSfx('hint');
+        showToast(`ยังนับอูฐไม่ครบ! สำรวจคอกอูฐอีก ${lvl.camelCount - countedCamelIds.size} ตัวก่อนนะ`, `toast-warning`);
+        return;
+      }
+
+      if (carriedSheepCount !== lvl.expectedSheep) {
+        playSfx('hint');
+        if (lvl.expectedSheep === 0) {
+          showToast(`อูฐมีเพียง ${lvl.camelCount} ตัว (< 5 ตัว) ยังไม่ถึงพิกัด ไม่ต้องจ่ายซะกาต! กรุณาปล่อยแกะกลับทุ่งก่อนส่งมอบ`, `toast-error`);
+        } else if (carriedSheepCount < lvl.expectedSheep) {
+          showToast(`อูฐ ${lvl.camelCount} ตัว ต้องจ่ายแกะ ${lvl.expectedSheep} ตัว (${lvl.arabicAmount}) — ขาดอีก ${lvl.expectedSheep - carriedSheepCount} ตัว`, `toast-error`);
+        } else {
+          showToast(`แกะเกินจำนวน! อูฐ ${lvl.camelCount} ตัว จ่ายเพียง ${lvl.expectedSheep} ตัว (${lvl.arabicAmount}) — ปล่อยคืน ${carriedSheepCount - lvl.expectedSheep} ตัว`, `toast-error`);
+        }
+        return;
+      }
+
+      // Success!
+      levelCompletedThisRun = true;
+      levelActive = false;
+      playSfx('success');
+      spawnConfettiBurst(ZONES.zakatTent.x, ZONES.zakatTent.z + 2);
+
+      const timeBonus = Math.max(50, 300 - levelElapsedSec * 3);
+      const earned = 200 + timeBonus;
+
+      if (!appState.completedLevels.includes(lvl.id)) {
+        appState.completedLevels.push(lvl.id);
+      }
+      if (lvl.id >= appState.highestUnlocked && lvl.id < LEVELS.length) {
+        appState.highestUnlocked = lvl.id + 1;
+      }
+      appState.totalScore += earned;
+      saveState();
+
+      openQuizModal(lvl, earned);
+      updateMissionHUD();
+      renderLevelPills();
+    }
+
+    function updateMissionHUD() {
+      const lvl = LEVELS[currentLevelIdx];
+      const counted = countedCamelIds.size;
+      const allCounted = counted >= lvl.camelCount;
+
+      const elCamels = document.getElementById('hud-camels');
+      const elBar = document.getElementById('hud-camel-bar');
+      const elNisab = document.getElementById('hud-nisab');
+      const elNisabSub = document.getElementById('hud-nisab-sub');
+      const elSheep = document.getElementById('hud-sheep');
+      const elLvlName = document.getElementById('hud-level-name');
+      const elScore = document.getElementById('hud-score');
+      const elStars = document.getElementById('hud-stars');
+
+      if (elCamels) elCamels.textContent = `${counted} / ${lvl.camelCount} ตัว`;
+      if (elBar) {
+        const pct = Math.round((counted / lvl.camelCount) * 100);
+        elBar.style.width = `${pct}%`;
+        elBar.classList.toggle('complete', allCounted);
+      }
+
+      if (elNisab && elNisabSub) {
+        if (!allCounted) {
+          elNisab.textContent = `กำลังสำรวจ (${counted} ตัว)`;
+          elNisabSub.textContent = `นับอูฐในคอกให้ครบก่อน`;
+        } else {
+          elNisab.textContent = lvl.arabicAmount;
+          elNisabSub.textContent = `พิกัด ${lvl.nisabRangeLabel} (للرفق بالفريقين)`;
+        }
+      }
+
+      if (elSheep) {
+        const targetStr = allCounted ? `${lvl.expectedSheep}` : `?`;
+        elSheep.textContent = `${carriedSheepCount} / ${targetStr} ตัว`;
+        elSheep.classList.toggle('highlight-positive', allCounted && carriedSheepCount === lvl.expectedSheep);
+      }
+
+      if (elLvlName) elLvlName.textContent = `ด่าน ${lvl.id}: ${lvl.shortLabel}`;
+      if (elScore) elScore.textContent = appState.totalScore.toLocaleString('th-TH');
+      if (elStars) elStars.textContent = `ด่านผ่านแล้ว ${appState.completedLevels.length}/${LEVELS.length}`;
+    }
+
+    function updateTimerHUD() {
+      const el = document.getElementById('hud-time');
+      if (!el) return;
+      const m = String(Math.floor(levelElapsedSec / 60)).padStart(2, '0');
+      const s = String(levelElapsedSec % 60).padStart(2, '0');
+      el.textContent = `${m}:${s}`;
+    }
+
+    function updateContextualHint(nearPasture, nearZakat) {
+      const titleEl = document.getElementById('prompt-title');
+      const hintEl = document.getElementById('prompt-hint');
+      if (!titleEl || !hintEl) return;
+
+      const lvl = LEVELS[currentLevelIdx];
+      const allCounted = countedCamelIds.size >= lvl.camelCount;
+
+      if (!allCounted) {
+        titleEl.textContent = `ขั้นที่ 1: เดินนับอูฐในคอก (${countedCamelIds.size}/${lvl.camelCount} ตัว)`;
+        hintEl.textContent = `เดินเข้าใกล้อูฐที่มีสัญลักษณ์ ? เพื่อนับจำนวนให้ครบ`;
+      } else if (carriedSheepCount !== lvl.expectedSheep) {
+        if (lvl.expectedSheep === 0) {
+          titleEl.textContent = `นับอูฐครบ ${lvl.camelCount} ตัวแล้ว (น้อยกว่า 5 ตัว = 0 แกะ)`;
+          hintEl.textContent = `ไม่ต้องจ่ายซะกาต! เดินไปส่งรายงานที่จุดรับซะกาต (หรือปล่อยแกะที่พามา)`;
+        } else if (nearPasture) {
+          titleEl.textContent = `อยู่ในทุ่งแกะ جذعة ضأن (อายุ 1 ปี)`;
+          hintEl.textContent = `ต้องการแกะ ${lvl.expectedSheep} ตัว (${lvl.arabicAmount}) กดปุ่ม + พาแกะ หรือเหยียบวงกลมสีเขียว`;
+        } else {
+          titleEl.textContent = `ขั้นที่ 2: พาแกะ ${lvl.expectedSheep} ตัว (${lvl.arabicAmount})`;
+          hintEl.textContent = `เดินไปที่ทุ่งแกะ (ขวาล่าง) เพื่อรับแกะ جذعة ضأن ให้ครบตามจำนวน`;
+        }
+      } else if (nearZakat) {
+        titleEl.textContent = `ถึงจุดรับซะกาตแล้ว!`;
+        hintEl.textContent = `กดปุ่ม "ส่งมอบซะกาต" หรือกด Space เพื่อยืนยันผล (${lvl.arabicAmount})`;
+      } else {
+        titleEl.textContent = `พร้อมส่งมอบซะกาต! (${carriedSheepCount} แกะ)`;
+        hintEl.textContent = `เดินไปที่เต็นท์จุดรับซะกาต (ขวาบน) ตามลูกศรสีชมพู`;
+      }
+    }
+
+    function renderLevelPills() {
+      const wrap = document.getElementById('level-pills');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      LEVELS.forEach((lvl, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isDone = appState.completedLevels.includes(lvl.id);
+        const isLocked = lvl.id > appState.highestUnlocked;
+        btn.className = `level-chip ${idx === currentLevelIdx ? 'active' : ''} ${isDone ? 'done' : ''}`;
+        btn.textContent = `${lvl.id}`;
+        btn.disabled = isLocked;
+        btn.title = isLocked ? `ผ่านด่าน ${lvl.id - 1} เพื่อปลดล็อก` : lvl.name;
+        btn.setAttribute('aria-label', lvl.name);
+        btn.onclick = () => selectLevel(idx);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function loadLevel(idx) {
+      currentLevelIdx = clampNum(Number(idx) || 0, 0, LEVELS.length - 1);
+      const lvl = LEVELS[currentLevelIdx];
+
+      countedCamelIds.clear();
+      carriedSheepCount = 0;
+      levelElapsedSec = 0;
+      secondAccum = 0;
+      levelCompletedThisRun = false;
+      levelActive = true;
+
+      playerPos.x = ZONES.spawn.x;
+      playerPos.y = 0;
+      playerPos.z = ZONES.spawn.z;
+      playerYaw = Math.PI;
+      playerTrail = [];
+      syncFollowerSheepMeshes();
+      spawnCamelsForLevel(lvl.camelCount);
+
+      updateMissionHUD();
+      updateTimerHUD();
+      renderLevelPills();
+      showToast(`เริ่ม ${lvl.name} — สำรวจนับอูฐในคอกได้เลย!`, ``);
+    }
+
+    function selectLevel(idx) {
+      closeAllModals();
+      loadLevel(idx);
+    }
+
+    // =========================================================================
+    // 8. MODALS, QUIZ & CONTROLS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg, extraClass) {
+      const el = document.getElementById('feedback-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `feedback-toast show ${extraClass || ''}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 3400);
+    }
+
+    function startFromIntro() {
+      ensureAudio();
+      const modal = document.getElementById('intro-modal');
+      if (modal) modal.classList.remove('open');
+      loadLevel(Math.min(appState.highestUnlocked - 1, LEVELS.length - 1));
+    }
+
+    function openGuideModal() {
+      const m = document.getElementById('guide-modal');
+      if (m) m.classList.add('open');
+    }
+
+    function closeGuideModal() {
+      const m = document.getElementById('guide-modal');
+      if (m) m.classList.remove('open');
+    }
+
+    function closeAllModals() {
+      ['intro-modal', 'guide-modal', 'quiz-modal', 'victory-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      });
+    }
+
+    function openQuizModal(lvl, earned) {
+      const modal = document.getElementById('quiz-modal');
+      if (!modal) return;
+
+      document.getElementById('quiz-stage-badge').textContent = `ส่งมอบซะกาตด่าน ${lvl.id} สำเร็จ!`;
+      document.getElementById('res-camels').textContent = `${lvl.camelCount} ตัว`;
+      document.getElementById('res-sheep').textContent = `${lvl.expectedSheep} แกะ`;
+      document.getElementById('res-points').textContent = `+${earned}`;
+      document.getElementById('res-rule-box').innerHTML = `<strong>สรุปหลักเกณฑ์:</strong> <span>${lvl.ruleExplanation}</span>`;
+
+      document.getElementById('quiz-question-text').textContent = lvl.quiz.question;
+      const optWrap = document.getElementById('quiz-options');
+      const expEl = document.getElementById('quiz-explanation');
+      const nextBtn = document.getElementById('btn-next-level');
+
+      optWrap.innerHTML = '';
+      expEl.classList.remove('visible');
+      expEl.textContent = '';
+      nextBtn.disabled = true;
+      nextBtn.textContent = currentLevelIdx < LEVELS.length - 1 ? `ไปยังด่านที่ ${lvl.id + 1}` : `ดูสรุปความสำเร็จทั้งหมด`;
+
+      lvl.quiz.options.forEach((optText, oIdx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz-option-btn';
+        b.textContent = optText;
+        b.onclick = () => answerQuizQuestion(lvl, oIdx, b);
+        optWrap.appendChild(b);
+      });
+
+      modal.classList.add('open');
+    }
+
+    function answerQuizQuestion(lvl, chosenIdx, clickedBtn) {
+      const optWrap = document.getElementById('quiz-options');
+      const expEl = document.getElementById('quiz-explanation');
+      const nextBtn = document.getElementById('btn-next-level');
+      if (!optWrap || !expEl || !nextBtn) return;
+
+      const buttons = optWrap.querySelectorAll('button');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === lvl.quiz.correctIndex) {
+          btn.classList.add('correct');
+        }
+      });
+
+      if (chosenIdx === lvl.quiz.correctIndex) {
+        playSfx('quizRight');
+        if (!appState.quizCorrectIds.includes(lvl.id)) {
+          appState.quizCorrectIds.push(lvl.id);
+          appState.totalScore += 100;
+          saveState();
+          updateMissionHUD();
+        }
+        expEl.textContent = `✓ ${lvl.quiz.explanation} (+100 คะแนน)`;
+      } else {
+        clickedBtn.classList.add('wrong');
+        playSfx('quizWrong');
+        expEl.textContent = `คำตอบที่ถูกต้องคือข้อสีเขียว — ${lvl.quiz.explanation}`;
+      }
+
+      expEl.classList.add('visible');
+      nextBtn.disabled = false;
+    }
+
+    function proceedAfterQuiz() {
+      const quizModal = document.getElementById('quiz-modal');
+      if (quizModal) quizModal.classList.remove('open');
+
+      if (currentLevelIdx < LEVELS.length - 1) {
+        loadLevel(currentLevelIdx + 1);
+      } else {
+        document.getElementById('vic-score').textContent = appState.totalScore.toLocaleString('th-TH');
+        document.getElementById('vic-quiz').textContent = `${appState.quizCorrectIds.length} / ${LEVELS.length}`;
+        const vModal = document.getElementById('victory-modal');
+        if (vModal) vModal.classList.add('open');
+        playSfx('success');
+      }
+    }
+
+    function closeVictoryAndReplay(lvlNum) {
+      const vModal = document.getElementById('victory-modal');
+      if (vModal) vModal.classList.remove('open');
+      loadLevel(lvlNum - 1);
+    }
+
+    function closeVictoryModal() {
+      const vModal = document.getElementById('victory-modal');
+      if (vModal) vModal.classList.remove('open');
+      levelActive = true;
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateSoundButtonUI();
+      saveState();
+      if (appState.soundEnabled) playSfx('count');
+    }
+
+    function updateSoundButtonUI() {
+      const btn = document.getElementById('btn-sound');
+      if (!btn) return;
+      btn.innerHTML = appState.soundEnabled
+        ? `<i data-lucide="volume-2" aria-hidden="true"></i>`
+        : `<i data-lucide="volume-x" aria-hidden="true"></i>`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleTouchControls() {
+      touchVisible = !touchVisible;
+      const tc = document.getElementById('touch-controls');
+      const btn = document.getElementById('btn-toggle-touch');
+      if (tc) tc.classList.toggle('visible', touchVisible);
+      if (btn) btn.setAttribute('aria-pressed', String(touchVisible));
+    }
+
+    function toggleMobileSprint() {
+      mobileSprint = !mobileSprint;
+      const btn = document.getElementById('touch-sprint');
+      if (btn) btn.classList.toggle('active', mobileSprint);
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `กดอีกครั้งเพื่อยืนยัน`;
+        setTimeout(() => {
+          btn.dataset.armed = 'false';
+          const sp = btn.querySelector('span');
+          if (sp) sp.textContent = `เริ่มใหม่`;
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      const span = btn.querySelector('span');
+      if (span) span.textContent = `เริ่มใหม่`;
+
+      appState = {
+        highestUnlocked: 1,
+        completedLevels: [],
+        quizCorrectIds: [],
+        totalScore: 0,
+        soundEnabled: appState.soundEnabled
+      };
+      saveState();
+      loadLevel(0);
+      showToast(`รีเซ็ตความคืบหน้าเรียบร้อย เริ่มภารกิจด่าน 1 ใหม่แล้ว`, ``);
+    }
+
+    // =========================================================================
+    // 9. STATE PERSISTENCE SHIM & BOOTSTRAP
+    // =========================================================================
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Non-fatal in preview environments
+      }
+    }
+
+    async function bootstrapApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              highestUnlocked: Number(saved.highestUnlocked) || 1,
+              completedLevels: Array.isArray(saved.completedLevels) ? saved.completedLevels : [],
+              quizCorrectIds: Array.isArray(saved.quizCorrectIds) ? saved.quizCorrectIds : [],
+              totalScore: Number(saved.totalScore) || 0,
+              soundEnabled: saved.soundEnabled !== undefined ? Boolean(saved.soundEnabled) : true
+            };
+          }
+        }
+      } catch (err) {
+        // Use default state
+      }
+
+      // Detect mobile client or coarse pointer to show touch joystick automatically
+      const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) ||
+        (window.notebookAppApi && window.notebookAppApi.clientType === 'notebooklm-mobile');
+      if (isTouch) {
+        touchVisible = true;
+        const tc = document.getElementById('touch-controls');
+        const btn = document.getElementById('btn-toggle-touch');
+        if (tc) tc.classList.add('visible');
+        if (btn) btn.setAttribute('aria-pressed', 'true');
+      }
+
+      const startLvlEl = document.getElementById('intro-start-lvl');
+      if (startLvlEl) startLvlEl.textContent = String(Math.min(appState.highestUnlocked, LEVELS.length));
+
+      updateSoundButtonUI();
+      initThreeScene();
+      initJoystick();
+      loadLevel(Math.min(appState.highestUnlocked - 1, LEVELS.length - 1));
+      levelActive = false; // Wait until player clicks Start on Intro modal
+
+      if (window.lucide) window.lucide.createIcons();
+
+      cancelAnimationFrame(animFrameId);
+      lastTime = performance.now();
+      animFrameId = requestAnimationFrame(gameLoop);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', bootstrapApp);
+  </script>
+</body>
+</html>
